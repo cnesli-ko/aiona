@@ -1,6 +1,6 @@
-"""AION kanal kimliği ve 6 seri. Nes'in yazdığı konsept belgesinden alındı."""
+"""AIONA kanal kimliği ve 6 seri. Nes'in yazdığı konsept belgesinden alındı."""
 
-IDENTITY = """AION is a digital universe where people step out of the real world into the spaces of their dreams.
+IDENTITY = """AIONA is a digital universe where people step out of the real world into the spaces of their dreams.
 Slogan: "Where dreams become spaces." Created by an architect: everything is seen through an architect's eye.
 Shared identity across all videos: photorealistic architecture, first-person perspective, original spatial
 sound design, English titles, seamless loops where possible, every world unique and different.
@@ -65,9 +65,9 @@ FIRST_SHORT = dict(series="PORTALS", idea={
     "title": "Watch Until the End. Every Door Takes You Further #shorts",
     "intro": "Don't stop until the last door",
     "description": "Six thresholds. Six worlds. The last door brings you back to where you started.\n"
-                   "Which world would you stay in?\n\n#aion #liminal #portals #dreamspaces #architecture #asmr\n"
+                   "Which world would you stay in?\n\n#aiona #liminal #portals #dreamspaces #architecture #asmr\n"
                    "Where dreams become spaces.",
-    "tags": ["aion", "liminal spaces", "portal", "dream spaces", "architecture", "dreamcore aesthetic",
+    "tags": ["aiona", "liminal spaces", "portal", "dream spaces", "architecture", "dreamcore aesthetic",
              "asmr", "relaxing", "surreal architecture", "ai art"],
     "image_prompts": [
         "first-person view down an ordinary quiet apartment corridor, soft daylight, a simple wooden door centered at the end, vertical",

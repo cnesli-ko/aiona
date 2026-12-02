@@ -1,6 +1,5 @@
-"""Claude ile yeni bir AION video fikri, görsel tarifleri ve YouTube metinlerini üretir."""
+"""Claude ile yeni bir AIONA video fikri, görsel tarifleri ve YouTube metinlerini üretir."""
 import base64, datetime, json, os, random, pathlib
-import anthropic
 from .series import IDENTITY, SERIES, LONG_SERIES, LAUNCH_UNTIL, LAUNCH_WEIGHTS, SKETCH
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
@@ -21,6 +20,31 @@ TITLES AND HOOKS must be gripping and make people watch to the end:
 - "intro" is the on-screen hook in the first 1-2 seconds, same energy (e.g. "Don't stop until the last door").
 Respond with JSON only."""
 
+OPENAI_TEXT_MODEL = os.environ.get("OPENAI_TEXT_MODEL", "gpt-4.1-mini")
+
+def _ask(prompt: str, image: tuple[str, str] | None = None, max_tokens=2500) -> dict:
+    """Claude anahtarı varsa Claude'u, yoksa OpenAI'ı kullanır. JSON döndürür.
+    image = (media_type, base64_data)"""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        import anthropic
+        content = [{"type": "text", "text": prompt}]
+        if image:
+            content.insert(0, {"type": "image", "source": {"type": "base64", "media_type": image[0], "data": image[1]}})
+        msg = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=max_tokens, system=SYSTEM,
+                                                    messages=[{"role": "user", "content": content}])
+        text = msg.content[0].text
+    else:
+        from openai import OpenAI
+        content = [{"type": "text", "text": prompt}]
+        if image:
+            content.insert(0, {"type": "image_url", "image_url": {"url": f"data:{image[0]};base64,{image[1]}"}})
+        r = OpenAI().chat.completions.create(model=OPENAI_TEXT_MODEL, max_tokens=max_tokens,
+                                             response_format={"type": "json_object"},
+                                             messages=[{"role": "system", "content": SYSTEM},
+                                                       {"role": "user", "content": content}])
+        text = r.choices[0].message.content
+    return json.loads(text[text.find("{"): text.rfind("}") + 1])
+
 def history():
     return json.loads(HISTORY.read_text()) if HISTORY.exists() else []
 
@@ -38,7 +62,7 @@ def make_idea(kind: str, series: str | None = None, chosen: str = "") -> dict:
     cfg = table[series]
     past = [h["title"] for h in history()][-80:]
     orient = "vertical 9:16" if kind == "short" else "horizontal 16:9"
-    prompt = f"""Create one new {'YouTube Short' if kind == 'short' else 'long YouTube video'} for "AION / {series}".
+    prompt = f"""Create one new {'YouTube Short' if kind == 'short' else 'long YouTube video'} for "AIONA / {series}".
 Series brief: {cfg['brief']}
 Do not repeat these past titles or worlds: {past}
 {('The audience voted for this world, build the video around it: ' + chosen) if chosen else ''}
@@ -53,10 +77,7 @@ Return JSON with keys:
 - "intro": short on-screen hook for the first second (max 6 words) or ""
 - "ambience": one of "rain", "brown", "pink", "ocean", "wind"
 - "choice": for PORTALS only, {{"A": "...", "B": "..."}} two very different next worlds (max 5 words each); otherwise null"""
-    msg = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=2500, system=SYSTEM,
-                                                messages=[{"role": "user", "content": prompt}])
-    text = msg.content[0].text
-    idea = json.loads(text[text.find("{"): text.rfind("}") + 1])
+    idea = _ask(prompt)
     idea.update(kind=kind, series=series)
     return idea
 
@@ -72,7 +93,7 @@ def make_sketch_idea(sketch: pathlib.Path) -> dict:
     """Claude eskize bakar; fotogerçekçi render tarifi ve YouTube metinlerini yazar."""
     media = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}[sketch.suffix.lower()]
     data = base64.b64encode(sketch.read_bytes()).decode()
-    prompt = f"""This is my own architectural hand sketch. Series: "AION / SKETCH TO SPACE". Brief: {SKETCH['brief']}
+    prompt = f"""This is my own architectural hand sketch. Series: "AIONA / SKETCH TO SPACE". Brief: {SKETCH['brief']}
 Return JSON with keys:
 - "title": English, max 70 chars, end with #shorts
 - "description": 2-4 English sentences about the design idea (materials, light, threshold), a question for comments, 5 hashtags, then "Where dreams become spaces."
@@ -81,11 +102,6 @@ Return JSON with keys:
 - "intro": on-screen hook, max 6 words (e.g. "I drew this...")
 - "outro": on-screen line for the reveal, max 6 words
 - "ambience": one of rain, brown, pink, ocean, wind"""
-    msg = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=1500, system=SYSTEM, messages=[{
-        "role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": media, "data": data}},
-            {"type": "text", "text": prompt}]}])
-    text = msg.content[0].text
-    idea = json.loads(text[text.find("{"): text.rfind("}") + 1])
+    idea = _ask(prompt, (media, data), 1500)
     idea.update(kind="short", series="SKETCH TO SPACE", choice=None)
     return idea
