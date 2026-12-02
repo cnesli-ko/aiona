@@ -1,0 +1,91 @@
+"""Claude ile yeni bir AION video fikri, görsel tarifleri ve YouTube metinlerini üretir."""
+import base64, datetime, json, os, random, pathlib
+import anthropic
+from .series import IDENTITY, SERIES, LONG_SERIES, LAUNCH_UNTIL, LAUNCH_WEIGHTS, SKETCH
+
+MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+HISTORY = pathlib.Path("data/history.json")
+
+SYSTEM = IDENTITY + """
+Architect's eye: name materials (travertine, board-formed concrete, oak, terrazzo, brass...), light (clerestory,
+skylight, low winter sun), proportion, threshold, section and plan ideas. Image prompts must be photorealistic,
+first-person, no people, no text in the image.
+
+TITLES AND HOOKS must be gripping and make people watch to the end:
+- Use curiosity, a challenge or a promise of what happens at the end: "Watch Until the End to Enter Another World",
+  "Don't Skip: The Last Door Changes Everything", "Only 1% Reach the Final Portal", "Stay Until the End. You'll Wake Up Somewhere Else",
+  "Keep Watching and You'll Pass Through 6 Worlds", "Pick a Door. Don't Look Back".
+- Speak to the viewer directly ("you"), short, punchy, max ~60 characters, 0-1 emoji.
+- Never repeat the same title pattern twice in a row; vary the wording.
+- The promise must be true for the video (no misleading clickbait).
+- "intro" is the on-screen hook in the first 1-2 seconds, same energy (e.g. "Don't stop until the last door").
+Respond with JSON only."""
+
+def history():
+    return json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+
+def pick_series(kind: str) -> str:
+    table = SERIES if kind == "short" else LONG_SERIES
+    weights = {n: c["weight"] for n, c in table.items()}
+    if kind == "short" and datetime.date.today().isoformat() <= LAUNCH_UNTIL:
+        weights = LAUNCH_WEIGHTS
+    names = list(weights)
+    return random.choices(names, weights=[weights[n] for n in names])[0]
+
+def make_idea(kind: str, series: str | None = None, chosen: str = "") -> dict:
+    table = SERIES if kind == "short" else LONG_SERIES
+    series = series or pick_series(kind)
+    cfg = table[series]
+    past = [h["title"] for h in history()][-80:]
+    orient = "vertical 9:16" if kind == "short" else "horizontal 16:9"
+    prompt = f"""Create one new {'YouTube Short' if kind == 'short' else 'long YouTube video'} for "AION / {series}".
+Series brief: {cfg['brief']}
+Do not repeat these past titles or worlds: {past}
+{('The audience voted for this world, build the video around it: ' + chosen) if chosen else ''}
+
+Return JSON with keys:
+- "title": English title, max 70 chars{', end with #shorts' if kind == 'short' else ''}
+- "description": 2-4 evocative English sentences, a question inviting comments, 5 hashtags, then the line "Where dreams become spaces."
+- "tags": 10 English tags
+- "image_prompts": exactly {cfg['images']} detailed {orient} image prompts, in viewing order
+- "overlays": exactly {cfg['images']} short on-screen English texts, one per image ("" for none).
+  CHOOSE: "01 · Cosmic" style labels. MANIFEST: one affirmation each. RESET: calm breathing cues. Others: mostly "".
+- "intro": short on-screen hook for the first second (max 6 words) or ""
+- "ambience": one of "rain", "brown", "pink", "ocean", "wind"
+- "choice": for PORTALS only, {{"A": "...", "B": "..."}} two very different next worlds (max 5 words each); otherwise null"""
+    msg = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=2500, system=SYSTEM,
+                                                messages=[{"role": "user", "content": prompt}])
+    text = msg.content[0].text
+    idea = json.loads(text[text.find("{"): text.rfind("}") + 1])
+    idea.update(kind=kind, series=series)
+    return idea
+
+def remember(idea: dict, video_id: str):
+    h = history()
+    h.append({"title": idea["title"], "series": idea["series"], "kind": idea["kind"],
+              "video_id": video_id, "choice": idea.get("choice")})
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY.write_text(json.dumps(h, indent=2, ensure_ascii=False))
+
+
+def make_sketch_idea(sketch: pathlib.Path) -> dict:
+    """Claude eskize bakar; fotogerçekçi render tarifi ve YouTube metinlerini yazar."""
+    media = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}[sketch.suffix.lower()]
+    data = base64.b64encode(sketch.read_bytes()).decode()
+    prompt = f"""This is my own architectural hand sketch. Series: "AION / SKETCH TO SPACE". Brief: {SKETCH['brief']}
+Return JSON with keys:
+- "title": English, max 70 chars, end with #shorts
+- "description": 2-4 English sentences about the design idea (materials, light, threshold), a question for comments, 5 hashtags, then "Where dreams become spaces."
+- "tags": 10 English tags
+- "render_prompt": instruction to turn THIS sketch into a photorealistic vertical 9:16 architectural photograph, keeping its exact composition, perspective and design; name the materials and light you infer
+- "intro": on-screen hook, max 6 words (e.g. "I drew this...")
+- "outro": on-screen line for the reveal, max 6 words
+- "ambience": one of rain, brown, pink, ocean, wind"""
+    msg = anthropic.Anthropic().messages.create(model=MODEL, max_tokens=1500, system=SYSTEM, messages=[{
+        "role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": media, "data": data}},
+            {"type": "text", "text": prompt}]}])
+    text = msg.content[0].text
+    idea = json.loads(text[text.find("{"): text.rfind("}") + 1])
+    idea.update(kind="short", series="SKETCH TO SPACE", choice=None)
+    return idea

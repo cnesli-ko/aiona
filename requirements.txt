@@ -1,0 +1,6 @@
+anthropic>=0.40
+openai>=1.50
+google-api-python-client>=2.100
+google-auth>=2.30
+google-auth-oauthlib>=1.2
+Pillow>=10
