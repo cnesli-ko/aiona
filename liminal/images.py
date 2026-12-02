@@ -2,7 +2,7 @@
 import base64, os, pathlib
 from openai import OpenAI
 
-IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gpt-image-1")
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gpt-image-2.6-flare")  # gpt-image-1 Ekim 2026da kapandı
 
 def generate(prompts: list[str], out_dir: pathlib.Path, vertical: bool) -> list[pathlib.Path]:
     client = OpenAI()
