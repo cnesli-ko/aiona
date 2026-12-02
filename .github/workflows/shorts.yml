@@ -1,0 +1,41 @@
+name: AIONA Shorts (günde 2)
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 16:00 Istanbul / 08:00 New York
+    - cron: "0 22 * * *"   # 01:00 Istanbul / 17:00 New York
+  workflow_dispatch:
+    inputs:
+      series: {description: "Seri (boş = otomatik)", required: false}
+      first: {description: "İlk Portals senaryosu", type: boolean, default: false}
+concurrency: liminal
+permissions: {contents: write}
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter
+      - run: pip install -r requirements.txt
+      - name: Üret ve yükle
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+        run: |
+          ARGS="short"
+          [ -n "${{ inputs.series }}" ] && ARGS="$ARGS --series ${{ inputs.series }}"
+          [ "${{ inputs.first }}" = "true" ] && ARGS="$ARGS --first"
+          python -m liminal.run $ARGS
+      - name: Geçmişi kaydet
+        run: |
+          git config user.name "aion-bot"; git config user.email "aion-bot@users.noreply.github.com"
+          git add data/history.json sketches && git commit -m "history: new short" && git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: short, path: "out/**/video.mp4", retention-days: 7}
