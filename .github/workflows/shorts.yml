@@ -31,6 +31,8 @@ jobs:
           ARGS="short"
           [ -n "${{ inputs.series }}" ] && ARGS="$ARGS --series ${{ inputs.series }}"
           [ "${{ inputs.first }}" = "true" ] && ARGS="$ARGS --first"
+          # Günün 16:00 Short'u her zaman bilgi veren BRAIN (nöromimari) serisi
+          [ "${{ github.event.schedule }}" = "0 13 * * *" ] && ARGS="$ARGS --series BRAIN"
           python -m liminal.run $ARGS
       - name: Geçmişi kaydet
         run: |
