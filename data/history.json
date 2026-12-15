@@ -30,5 +30,14 @@
     "choice": null,
     "palette": "Ember",
     "form": "arch_tunnel"
+  },
+  {
+    "title": "Endless Arcade — a Perfect Architectural Loop #shorts",
+    "series": "LOOPS",
+    "kind": "short",
+    "video_id": "ND4oJfS4sWQ",
+    "choice": null,
+    "palette": "Fog",
+    "form": "endless_arcade"
   }
 ]
