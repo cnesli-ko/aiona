@@ -21,5 +21,14 @@
     "choice": null,
     "palette": "Tide",
     "form": "spiral_stair"
+  },
+  {
+    "title": "An Architect's Satisfying Loop: Endless Arches #shorts",
+    "series": "LOOPS",
+    "kind": "short",
+    "video_id": "GTgm25nXtbA",
+    "choice": null,
+    "palette": "Ember",
+    "form": "arch_tunnel"
   }
 ]
