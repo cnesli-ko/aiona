@@ -10,7 +10,7 @@ def main():
     ap.add_argument("--series")
     ap.add_argument("--first", action="store_true", help="Nes'in yazdığı ilk Portals senaryosunu kullan")
     ap.add_argument("--dry-run", action="store_true", help="Yükleme yapma, sadece videoyu üret")
-    ap.add_argument("--hours", type=float, default=float(os.environ.get("LONG_HOURS", "2")))
+    ap.add_argument("--hours", type=float, default=float(os.environ.get("LONG_HOURS", "0.23")))
     a = ap.parse_args()
 
     stamp = datetime.datetime.utcnow().strftime("%Y%m%d-%H%M")
@@ -49,7 +49,10 @@ def main():
     (out / "idea.json").write_text(json.dumps(idea, indent=2, ensure_ascii=False))
     print("Fikir:", idea["series"], "|", idea["title"])
 
-    imgs = images.generate(idea["image_prompts"], out / "img", vertical=(a.kind == "short"))
+    imgs = images.generate(idea["image_prompts"], out / "img", vertical=(a.kind == "short"),
+                           quality="medium" if a.kind == "short" else "high",
+                           palette=idea.get("palette_prompt", ""))
+    render.GRADE = idea.get("grade", render.GRADE)
     if a.kind == "short":
         mode = SERIES[idea["series"]]["mode"]
         video = render.render_short(imgs, out / "video.mp4", mode, idea.get("overlays"), idea.get("intro", ""),

@@ -12,13 +12,13 @@ def client():
                         token_uri="https://oauth2.googleapis.com/token", scopes=SCOPES)
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
-def upload(yt, path, title, description, tags, thumbnail=None, privacy=None) -> str:
+def upload(yt, path, title, description, tags, thumbnail=None, privacy=None, synthetic=True) -> str:
     privacy = privacy or os.environ.get("YT_PRIVACY", "public")
     body = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags[:15],
                     "categoryId": "19", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         # containsSyntheticMedia: YouTube'un yapay zeka / sentetik içerik beyanı
-        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": synthetic},
     }
     media = MediaFileUpload(str(path), chunksize=16 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
