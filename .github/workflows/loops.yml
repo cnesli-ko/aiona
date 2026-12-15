@@ -4,13 +4,13 @@ on:
     - cron: "0 17 * * *"   # 20:00 Istanbul / 12:00 New York
   workflow_dispatch:
     inputs:
-      form: {description: "Form (boş = otomatik): twist_tower, arch_tunnel, spiral_stair, column_wave, portal_frames", required: false}
+      form: {description: "Form (boş = otomatik): endless_arcade, oculus_dome, kinetic_facade, infinite_stair, twist_tower", required: false}
 concurrency: liminal
 permissions: {contents: write}
 jobs:
   loop:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
