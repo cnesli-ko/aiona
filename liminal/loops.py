@@ -17,11 +17,11 @@ LOOP_COLOURS = {
 }
 
 FORMS = {
-    "twist_tower":   "Twisting Tower",
-    "arch_tunnel":   "Endless Arches",
-    "spiral_stair":  "Infinite Staircase",
-    "column_wave":   "Column Wave",
-    "portal_frames": "Portal Frames",
+    "endless_arcade": "Endless Arcade",
+    "oculus_dome":    "Coffered Dome",
+    "kinetic_facade": "Kinetic Facade",
+    "infinite_stair": "Infinite Staircase",
+    "twist_tower":    "Twisting Tower",
 }
 
 TITLES = [
@@ -36,7 +36,7 @@ LOOP_SECONDS = float(os.environ.get("LOOP_SECONDS", "5"))
 LOOP_FPS = 24
 REPEATS = int(os.environ.get("LOOP_REPEATS", "3"))     # Short = döngü x3 (~15 sn), YouTube ayrıca kendisi de döndürür
 RES = (720, 1280)                                       # render çözünürlüğü; video 1080x1920'ye büyütülür
-SAMPLES = int(os.environ.get("LOOP_SAMPLES", "12"))
+SAMPLES = int(os.environ.get("LOOP_SAMPLES", "20"))
 
 def pick(form=None):
     hist = [h for h in ideas.history() if h.get("series") == "LOOPS"]
