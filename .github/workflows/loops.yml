@@ -1,0 +1,36 @@
+name: AIONA Loops (günde 1, 3D mimari döngü)
+on:
+  schedule:
+    - cron: "0 17 * * *"   # 20:00 Istanbul / 12:00 New York
+  workflow_dispatch:
+    inputs:
+      form: {description: "Form (boş = otomatik): twist_tower, arch_tunnel, spiral_stair, column_wave, portal_frames", required: false}
+concurrency: liminal
+permissions: {contents: write}
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1
+      - run: pip install -r requirements.txt bpy==5.3.1
+      - name: Render et ve yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.form }}" ] && ARGS="--form ${{ inputs.form }}"
+          python -m liminal.loops $ARGS
+      - name: Geçmişi kaydet
+        run: |
+          git config user.name "aion-bot"; git config user.email "aion-bot@users.noreply.github.com"
+          git add data/history.json && git commit -m "history: new loop" && git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: loop, path: "out/**/video.mp4", retention-days: 7}
