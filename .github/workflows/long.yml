@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       series: {description: "PORTALS JOURNEY / SLEEP / RESET (boş = otomatik)", required: false}
-      hours: {description: "Süre (saat)", default: "2"}
+      hours: {description: "Süre (saat, 0.23 = 14 dk)", default: "0.23"}
 concurrency: liminal-long
 permissions: {contents: write}
 jobs:
@@ -26,7 +26,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
-          LONG_HOURS: ${{ inputs.hours || '2' }}
+          LONG_HOURS: ${{ inputs.hours || '0.23' }}
         run: |
           ARGS="long"
           [ -n "${{ inputs.series }}" ] && ARGS="$ARGS --series '${{ inputs.series }}'"
