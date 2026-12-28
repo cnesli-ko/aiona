@@ -50,7 +50,7 @@ def yayin_ani(sira, id_, simdi=None):
         dk, sa, _, _, gunler = c.split()
         for g in range(7 * (kacinci + 2)):
             t = (simdi + datetime.timedelta(days=g)).replace(hour=int(sa), minute=int(dk), second=0, microsecond=0)
-            if t > simdi and str(t.isoweekday() % 7) in gunler.split(","):
+            if t > simdi and (gunler == "*" or str(t.isoweekday() % 7) in gunler.split(",")):
                 anlar.append(t)
     t = sorted(anlar)[kacinci].astimezone(ZoneInfo("Europe/Istanbul"))
     return f"{t.day} {AY[t.month - 1]} {GUN[t.weekday()]} {t:%H:%M}"
