@@ -1,0 +1,25 @@
+name: Onaylanan videoyu sıraya koy
+# Yalnızca depo sahibinin "onay" yorumu geçerlidir. Videoyu yayın sırasına ekler, yüklemeyi yayin.yml yapar.
+on:
+  issue_comment: {types: [created]}
+concurrency: yayin
+permissions: {contents: write, issues: write}
+jobs:
+  sirala:
+    if: >-
+      !github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner &&
+      github.event.issue.user.login == 'github-actions[bot]' && startsWith(github.event.issue.title, 'Onayını bekliyor:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: videolar, path: videolar}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          YORUM: ${{ github.event.comment.body }}
+          METIN: ${{ github.event.issue.body }}
+          KONU: ${{ github.event.issue.number }}
+        run: |
+          git config --global user.name "aion-bot"; git config --global user.email "aion-bot@users.noreply.github.com"
+          python3 uretim/sirala.py

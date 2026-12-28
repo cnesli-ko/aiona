@@ -1,0 +1,15 @@
+"""Hangi bölümler üretilecek? Elle seçilen bölüm ya da son değişiklikte eklenen/değişen bölümler."""
+import json, os, pathlib, re, subprocess
+
+secilen, once = os.environ.get("SECILEN", "").strip().strip("/"), os.environ.get("ONCE", "")
+if secilen:
+    adaylar = [secilen]
+else:
+    if not once.strip("0"):
+        once = "HEAD~1"
+    cikti = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", once, "HEAD"], check=True, capture_output=True, text=True).stdout
+    adaylar = [str(pathlib.PurePosixPath(d).parent) for d in cikti.splitlines() if d.endswith("/bolum.yml")]
+tamam = [a for a in adaylar if re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", a) and pathlib.Path(a, "bolum.yml").is_file()]
+if secilen and not tamam:
+    raise SystemExit(f"Bölüm bulunamadı: {secilen}")
+print("bolumler=" + json.dumps(tamam))

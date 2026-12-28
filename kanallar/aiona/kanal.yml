@@ -1,0 +1,15 @@
+# AIONA kanalının değişmeyen ayarları. İkinci kanal için bu klasörün yanına yeni bir klasör açılır.
+ad: AIONA
+ses:
+  karisim: {af_heart: 1.0}
+  hiz: 0.88
+  okunus:
+    the: "ð ə"
+    a: "ɐ"
+    to: "t ə"
+    and: "æ n d"
+    was: "w ʌ z"
+    into: "ˌ ɪ n t ə"
+    for: "f ɔ ɹ"
+    wall: "w ˈ ɔ ː l"
+    aiona: "I ˈ O n ə"
