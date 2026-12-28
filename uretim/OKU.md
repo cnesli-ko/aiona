@@ -1,6 +1,8 @@
 # Video üretimi
 
-Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar ve depo sahibine "Onayını bekliyor" başlıklı bir konu açar. Video taslak olarak durur, yalnızca sahip görür. Sahip `onay` yazarsa video yayın sırasına girer, `ret` yazarsa konu kapanır. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
+Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar. Kontrollerden geçen video kendiliğinden yayın sırasına girer ve `yayin.yml` sıradaki saatte yayınlar, ayrıca onay istenmez. Geçemeyen video sıraya girmez. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
+
+Sıraya giren her video için sahibe "Yayın sırasında" başlıklı bir sayfa (konu) açılır: video, tahmini yayın saati ve kontrol raporu oradadır. Sahip `dur` yazarsa video yayınlanmaz, `devam` yazarsa yeniden sıraya girer. Yalnızca sahibin kendi yazdığı yorum geçerlidir.
 
 | Yer | Ne işe yarar |
 |---|---|
@@ -16,6 +18,8 @@ Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar ve depo sa
 2. Film `parca` kadar işe bölünür, hepsi aynı anda çizilir.
 3. Parçalar ve ses birleşir, kontroller yapılır.
 
+Ses programı her cümlenin dosyasını ve metnini `lines/metin.json` içine yazar, GitHub cümleleri geri dinleyip denetler. Konuşma yoksa kısa videoda `anlatim: false` yazılır.
+
 Süre `sure` ile yazılır ya da sesin ürettiği dosyadan okunur (`sure_dosya: tl2.json:END`). Programlar klasörleri ortamdan alır: `BOLUM_YOLU`, `SES_CIKTI`, `UC_CIKTI`, `KOKORO`.
 
 - Uzun video örneği: `uzun/venedik`
@@ -26,7 +30,7 @@ Süre `sure` ile yazılır ya da sesin ürettiği dosyadan okunur (`sure_dosya: 
 1. `rehber/paris` klasörünü örnek al, yeni yerin klasörünü aç. Fotoğraf seçimi, çizimler ve ölçüler o yere özeldir, kopyalanmaz.
 2. Her bilgiyi ve fotoğraf lisansını kontrol edip `kaynaklar.txt` dosyasına yaz. Haritada OpenStreetMap adı görünür kalmalı.
 3. `python uretim/uret.py kanallar/aiona/rehber/<yer> --metin` metni ve okunuşları denetler. `--metin` olmadan videoyu yapar.
-4. Değişiklik isteği aç. GitHub deneme videosunu yapar ama onaya göndermez. Sahip birleştirince asıl video üretilir.
+4. Değişiklik isteği aç. GitHub deneme videosunu yapar ama sıraya göndermez. Deneme videosunu izle: kontroller bozukluğu yakalar, zevki ve bilgi yanlışını yakalamaz. Sahip birleştirince asıl video üretilir ve sıraya girer, bu yüzden birleştirme metnin son onayıdır.
 
 Kurulum: `pip install -r uretim/requirements.txt`, `playwright install chromium-headless-shell`, `apt install ffmpeg fluidsynth musescore-general-soundfont`, `bash uretim/modeller.sh`.
 

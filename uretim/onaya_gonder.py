@@ -1,5 +1,5 @@
-"""Biten videoyu GitHub'da taslak sürüm olarak saklar (yalnızca depo sahibi görür) ve sahibe onay konusu açar. Hiçbir şey yayınlamaz.
-Kullanım: taslak <bölüm> | klasor <bölüm> | yukle <bölüm> <etiket> | konu <bölüm> <etiket>"""
+"""Biten videoyu GitHub'da taslak sürüm olarak saklar (yalnızca depo sahibi görür) ve yayın sırasına gönderir.
+Kullanım: taslak <bölüm> | klasor <bölüm> | yukle <bölüm> <etiket> | gonder <bölüm> <etiket>"""
 import json, os, subprocess, sys
 
 from ortak import KOK, Bolum
@@ -19,7 +19,7 @@ def gh(*a):
 
 def taslak():
     etiket = f"{'deneme' if os.environ['DENEME'] == 'true' else 'onay'}-{b.id}-{os.environ['GITHUB_RUN_NUMBER']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
-    gh("release", "create", etiket, "--draft", "--title", f"{'Deneme' if etiket.startswith('deneme') else 'Onay bekliyor'}: {v['ad']}",
+    gh("release", "create", etiket, "--draft", "--title", f"{'Deneme' if etiket.startswith('deneme') else 'Üretiliyor'}: {v['ad']}",
        "--notes", "Yayınlanmadı. Bu taslağı yalnızca depo sahibi görür.")
     print("etiket=" + etiket)
     print("siralar=" + json.dumps(list(range(v.get("parca", 1)))))
@@ -33,21 +33,10 @@ def yukle(etiket):
             gh("release", "delete-asset", etiket, ad["name"], "--yes")
 
 
-def konu(etiket):
-    adres = json.loads(gh("release", "view", etiket, "--json", "url"))["url"]
-    kunye = json.dumps(dict(bolum=sys.argv[2].strip("/"), etiket=etiket))
-    rapor = (b.cikti / "rapor.md").read_text(encoding="utf-8")
-    print(gh("issue", "create", "--title", f"Onayını bekliyor: {v['ad']}", "--body", f"""@{depo.split('/')[0]}, **{v['ad']}** hazır.
-
-▶️ [Videoyu, kapağı ve kareleri aç]({adres}) (sayfayı yalnızca sen görebilirsin, videoya dokununca iner)
-
-**Başlık:** {v['baslik']}
-
-**Beğendiysen** bu sayfaya `onay` yaz, video yayın sırasına girer. **Beğenmediysen** `ret` yaz.
-
-{rapor}
-
-<!-- uretim {kunye} -->"""))
+def gonder(etiket):
+    """Kontrol raporunu taslağa yazar ve sıraya ekleme işini başlatır (onay.yml, yayınla aynı anda çalışmaz)."""
+    gh("release", "edit", etiket, "--draft", "--title", v["ad"], "--notes-file", str(b.cikti / "rapor.md"))
+    gh("workflow", "run", "onay.yml", "--ref", "main", "-f", f"bolum={sys.argv[2].strip('/')}", "-f", f"etiket={etiket}")
 
 
 if is_ == "taslak":
@@ -56,5 +45,5 @@ elif is_ == "klasor":
     print(b.cikti)
 elif is_ == "yukle":
     yukle(sys.argv[3])
-elif is_ == "konu":
-    konu(sys.argv[3])
+elif is_ == "gonder":
+    gonder(sys.argv[3])
