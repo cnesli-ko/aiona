@@ -64,5 +64,43 @@
     "video": "r01-paris-eyfel.mp4",
     "cover": "r01-paris-eyfel-kapak.jpg",
     "approved": false
+  },
+  {
+    "id": "s03-sydney-1973",
+    "kind": "short",
+    "title": "The Man Who Never Saw the Sydney Opera House #sydney #history",
+    "description": "aciklamalar/s03-sydney-1973.txt",
+    "tags": [
+      "sydney",
+      "sydney opera house",
+      "jorn utzon",
+      "architecture",
+      "history",
+      "australia",
+      "travel",
+      "story"
+    ],
+    "video": "s03-sydney-1973.mp4",
+    "cover": "s03-sydney-1973-kapak.jpg",
+    "approved": false
+  },
+  {
+    "id": "s04-tokyo-1923",
+    "kind": "short",
+    "title": "The Tokyo Hotel That Stayed Standing in 1923 #tokyo #history",
+    "description": "aciklamalar/s04-tokyo-1923.txt",
+    "tags": [
+      "tokyo",
+      "imperial hotel",
+      "frank lloyd wright",
+      "1923 earthquake",
+      "architecture",
+      "history",
+      "japan",
+      "story"
+    ],
+    "video": "s04-tokyo-1923.mp4",
+    "cover": "s04-tokyo-1923-kapak.jpg",
+    "approved": false
   }
 ]
