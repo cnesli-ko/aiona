@@ -1,0 +1,32 @@
+name: AIONA yayın sırası
+on:
+  schedule:
+    - cron: "17 22 * * 1,3,5"   # Short: Salı, Perşembe, Cumartesi 01:17 Istanbul / Pzt, Çar, Cum 17:17 New York (kış)
+    - cron: "17 21 * * 0"       # Uzun video: Pazartesi 00:17 Istanbul / Pazar 16:17 New York (kış)
+  workflow_dispatch:
+    inputs:
+      kind: {description: "Hangi sıradan?", type: choice, options: [short, long], default: short}
+      dry_run: {description: "Sadece kontrol et, yükleme", type: boolean, default: true}
+concurrency: yayin
+permissions: {contents: write}
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: videolar, path: videolar}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Sıradaki videoyu yayınla
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          KIND: ${{ inputs.kind || (github.event.schedule == '17 21 * * 0' && 'long' || 'short') }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          git config --global user.name "aion-bot"; git config --global user.email "aion-bot@users.noreply.github.com"
+          python yayin/yayinla.py "$KIND" $DRY

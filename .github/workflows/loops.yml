@@ -1,7 +1,5 @@
 name: AIONA Loops (günde 1, 3D mimari döngü)
 on:
-  schedule:
-    - cron: "0 17 * * *"   # 20:00 Istanbul / 12:00 New York
   workflow_dispatch:
     inputs:
       form: {description: "Form (boş = otomatik): endless_arcade, oculus_dome, kinetic_facade, infinite_stair, twist_tower", required: false}
