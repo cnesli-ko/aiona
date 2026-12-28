@@ -108,6 +108,28 @@
     "approved": true
   },
   {
+    "id": "s07-villena-1963",
+    "kind": "short",
+    "title": "The Gold That Vanished in 4 Minutes in Villena, Spain #spain #history",
+    "description": "aciklamalar/s07-villena-1963.txt",
+    "tags": [
+      "villena",
+      "spain",
+      "alicante",
+      "treasure of villena",
+      "gold",
+      "archaeology",
+      "bronze age",
+      "meteorite",
+      "museum",
+      "history",
+      "aiona"
+    ],
+    "video": "s07-villena-1963.mp4",
+    "cover": "s07-villena-1963-kapak.jpg",
+    "approved": false
+  },
+  {
     "id": "s05-istanbul-1545",
     "kind": "short",
     "title": "Istanbul Families Had a Lake Under the Kitchen #istanbul #history",
@@ -165,27 +187,5 @@
     "video": "l01-venice.mp4",
     "cover": "l01-venice-kapak.jpg",
     "approved": true
-  },
-  {
-    "id": "s07-villena-1963",
-    "kind": "short",
-    "title": "The Gold That Vanished in 4 Minutes in Villena, Spain #spain #history",
-    "description": "aciklamalar/s07-villena-1963.txt",
-    "tags": [
-      "villena",
-      "spain",
-      "alicante",
-      "treasure of villena",
-      "gold",
-      "archaeology",
-      "bronze age",
-      "meteorite",
-      "museum",
-      "history",
-      "aiona"
-    ],
-    "video": "s07-villena-1963.mp4",
-    "cover": "s07-villena-1963-kapak.jpg",
-    "approved": false
   }
 ]
