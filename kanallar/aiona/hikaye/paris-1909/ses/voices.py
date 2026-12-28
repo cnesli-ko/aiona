@@ -46,3 +46,4 @@ if __name__=='__main__':
                 sf.write(B+f'lines/raw/{k}_{i}{tag}.wav',y,a.sample_rate)
                 d=len(y)/a.sample_rate; tot+=d*(tag=='' and True); print(k,i,tag,round(d,2),x)
     print('speech total',tot)
+    import json; json.dump([dict(wav=f'raw/{k}_{i}.wav',metin=x) for k,L in TXT.items() for i,(x,_) in enumerate(L)],open(B+'lines/metin.json','w'))   # uretim/film.py geri dinler

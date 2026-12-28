@@ -6,6 +6,7 @@ Kullanım: python uretim/film.py uc <bölüm> <sıra>         uc_boyut listesind
 import argparse, importlib.util, json, os, re, shlex, subprocess, sys, tarfile
 from concurrent.futures import ProcessPoolExecutor
 
+from kusur import kosullar as kusur_kosullari
 from ortak import MODEL, Bolum
 from yayin_kontrol import kontrol
 
@@ -23,6 +24,22 @@ def ortam(b):
 def calistir(b, komut):
     print(komut, flush=True)
     subprocess.run([sys.executable, *shlex.split(komut)], check=True, cwd=b.yol)
+
+
+def sozleri_dinle(b):
+    """Ses programı lines/metin.json yazdıysa ([{"wav", "metin"}]) her cümle geri dinlenir. Kısa videoda bu dosya şarttır, konuşma yoksa bolum.yml'e anlatim: false yazılır."""
+    liste = b.cikti / "ses/lines/metin.json"
+    if not liste.is_file():
+        if b.veri.get("yayin", "short") == "short" and b.veri.get("anlatim") is not False:
+            raise SystemExit("Seslendirme denetlenemiyor: ses programı lines/metin.json yazmalı.")
+        return
+    import soundfile as sf
+    from dinle import ESIK, dinle
+    oran, farklar = dinle((*sf.read(liste.parent / k["wav"]), k["metin"]) for k in json.loads(liste.read_text(encoding="utf-8")))
+    print(f"Anlaşılan söz: %{100 * oran:.0f}", farklar)
+    (b.cikti / "ses/dinleme.json").write_text(json.dumps(dict(oran=oran, farklar=farklar), ensure_ascii=False), encoding="utf-8")
+    if oran <= ESIK:
+        raise SystemExit("Seslendirme anlaşılmıyor, video üretilmedi.")
 
 
 def paketle(b):
@@ -121,12 +138,21 @@ def denetle(b, video, sure, fps):
         (f"Süre {sure // 60:.0f} dakika {sure % 60:.0f} saniye, ses de aynı uzunlukta", abs(float(s["duration"]) - sure) < .2),
         (f"Ses düzeyi {lufs:.1f} LUFS, tepe {tepe:.1f} dB", -32 < lufs < -12 and tepe < -.5),
         (f"Dosya {boyut:.0f} MB", boyut < 1900),
+        *kusur_kosullari(video, sure),
     ]
+    dinleme = b.cikti / "ses/dinleme.json"
+    farklar = []
+    if dinleme.is_file():
+        d = json.loads(dinleme.read_text(encoding="utf-8"))
+        farklar = d["farklar"]
+        kosullar.append((f"Anlatım geri dinlendi, sözlerin %{100 * d['oran']:.0f} kadarı aynen anlaşıldı", True))
     rapor = "**Kendiliğinden yapılan kontroller**\n" + "\n".join(f"- {'✅' if ok else '❌'} {ad}" for ad, ok in kosullar)
+    if farklar:
+        rapor += "\n- 👂 Dinlerken şu yerlere dikkat et: " + ", ".join(farklar)
     (b.cikti / "rapor.md").write_text(rapor + "\n", encoding="utf-8")
     print(rapor)
     if not all(ok for _, ok in kosullar):
-        raise SystemExit("Kontrol geçmedi, video onaya gönderilmedi.")
+        raise SystemExit("Kontrol geçmedi, video yayın sırasına girmedi.")
 
 
 if __name__ == "__main__":
@@ -143,6 +169,7 @@ if __name__ == "__main__":
     elif a.is_ == "ses":
         for komut in b.veri["ses"]["komutlar"]:
             calistir(b, komut)
+        sozleri_dinle(b)
         paketle(b)
     elif a.is_ == "parca":
         parca(b, a.sira)

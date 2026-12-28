@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -r uretim/requirements-3d.txt pyyaml==6.0.3
-      - run: sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
+      - run: bash uretim/kur.sh libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
       - run: python uretim/film.py uc "$BOLUM" "$SIRA"
       - run: |
           tar cf - -C "$(python uretim/onaya_gonder.py klasor "$BOLUM")" uc | split -b 30M -d - "uc-$SIRA.tar."
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
       - run: pip install -r uretim/requirements-film.txt
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth musescore-general-soundfont
+      - run: bash uretim/kur.sh ffmpeg fluidsynth musescore-general-soundfont
       - uses: actions/cache@v4
         with: {path: modeller, key: "modeller-${{ hashFiles('uretim/modeller.sh') }}"}
       - run: bash uretim/modeller.sh
@@ -66,8 +66,8 @@ jobs:
         with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
       - run: pip install -r uretim/requirements-film.txt
       - if: needs.hazirla.outputs.uclar != '[]'     # karakterlerin hareketi Blender'ın matematiğini kullanır
-        run: pip install -r uretim/requirements-3d.txt && sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+        run: pip install -r uretim/requirements-3d.txt && bash uretim/kur.sh libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
+      - run: bash uretim/kur.sh ffmpeg
       - run: |
           klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
           bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar"
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
       - run: pip install -r uretim/requirements-film.txt
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: bash uretim/kur.sh ffmpeg
       - run: |
           klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
           bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar" "parca-*.mp4"
@@ -97,4 +97,4 @@ jobs:
       - run: python uretim/film.py birlestir "$BOLUM"
       - run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
       - if: ${{ !inputs.deneme }}
-        run: python uretim/onaya_gonder.py konu "$BOLUM" "$ETIKET"
+        run: python uretim/onaya_gonder.py gonder "$BOLUM" "$ETIKET"
