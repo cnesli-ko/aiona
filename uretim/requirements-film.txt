@@ -10,3 +10,4 @@ OpenEXR==3.5.5
 pyworld==0.3.5
 sherpa-onnx-core==2.0.4
 sherpa-onnx==2.0.4
+setuptools==80.9.0   # pyworld hâlâ pkg_resources istiyor

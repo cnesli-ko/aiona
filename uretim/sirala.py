@@ -19,19 +19,19 @@ kunye = json.loads(re.search(r"<!-- uretim (\{.*?\}) -->", os.environ["METIN"]).
 if not re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", kunye["bolum"]) or not re.fullmatch(r"onay-[\w-]+", kunye["etiket"]):
     raise SystemExit("Künye bozuk.")
 yorum = os.environ["YORUM"].strip().strip(".!`").replace("İ", "i").lower()
+if yorum not in ("ret", "onay", "onaylıyorum", "onayliyorum", "onayladım", "onayladim"):
+    print("Onay ya da ret değil, bir şey yapılmadı.")
+    raise SystemExit
+b = yaml.safe_load((KOK / kunye["bolum"] / "bolum.yml").read_text(encoding="utf-8"))
+sira = json.loads((V / "sira.json").read_text(encoding="utf-8"))
+if any(i["id"] == b["id"] for i in sira):
+    gh("issue", "comment", konu, "--body", "Bu video daha önce yayın sırasına girmiş, bir şey değiştirmedim.")
+    raise SystemExit
 if yorum == "ret":
     gh("issue", "close", konu, "--reason", "not planned", "--comment", "Tamam, bu video yayınlanmayacak.")
     gh("release", "delete", kunye["etiket"], "--yes")
     raise SystemExit
-if yorum not in ("onay", "onaylıyorum", "onayliyorum", "onayladım", "onayladim"):
-    print("Onay ya da ret değil, bir şey yapılmadı.")
-    raise SystemExit
-b = yaml.safe_load((KOK / kunye["bolum"] / "bolum.yml").read_text(encoding="utf-8"))
 kontrol(b)
-sira = json.loads((V / "sira.json").read_text(encoding="utf-8"))
-if any(i["id"] == b["id"] for i in sira):
-    gh("issue", "comment", konu, "--body", "Bu bölüm zaten yayın sırasında, bir şey değiştirmedim.")
-    raise SystemExit
 video, kapak, metin = f"{b['id']}.mp4", f"{b['id']}-kapak.jpg", f"aciklamalar/{b['id']}.txt"
 gh("release", "download", kunye["etiket"], "--dir", str(V), "--pattern", video, "--pattern", kapak)
 if not (V / video).is_file() or not (V / kapak).is_file():
