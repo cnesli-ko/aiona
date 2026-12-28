@@ -83,7 +83,7 @@ jobs:
     if: ${{ !cancelled() && needs.parca.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}", DENEME: "${{ inputs.deneme }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -96,5 +96,4 @@ jobs:
           tar xf "$klasor/ses.tar" -C "$klasor"
       - run: python uretim/film.py birlestir "$BOLUM"
       - run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
-      - if: ${{ !inputs.deneme }}
-        run: python uretim/onaya_gonder.py gonder "$BOLUM" "$ETIKET"
+      - run: python uretim/onaya_gonder.py gonder "$BOLUM" "$ETIKET"

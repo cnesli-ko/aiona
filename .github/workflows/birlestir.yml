@@ -1,0 +1,22 @@
+name: Yeni bölümü birleştir
+# Deneme videosu bütün kontrollerden geçince çalışır. Yalnızca yeni bölüm ekleyen isteği ana dala alır, hazır videoyu sıraya gönderir.
+# Hep ana daldaki programı kullanır, bu yüzden bir istek kendi denetimini değiştiremez.
+on:
+  workflow_run: {workflows: ["Video üret"], types: [completed]}
+permissions: {contents: write, pull-requests: write, actions: write, issues: write}
+jobs:
+  birlestir:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+    concurrency: {group: birlestir, queue: max}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: {GH_TOKEN: "${{ github.token }}", KOSU: "${{ github.event.workflow_run.run_number }}", BAS: "${{ github.event.workflow_run.head_sha }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml==6.0.3
+      - run: python uretim/birlestir.py
+      - if: failure()
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Yeni bölüm yayın sırasına giremedi" --body "@$GITHUB_REPOSITORY_OWNER, bir bölümün videosu hazır ama sıraya eklenemedi, yayınlanmadı. [Bu sayfada]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) **Re-run failed jobs** düğmesi yeniden dener. Yine olmazsa bağlantıyı Claude'a gönder."

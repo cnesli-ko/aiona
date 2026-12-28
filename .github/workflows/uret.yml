@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths: ["kanallar/*/*/*/bolum.yml"]
-  pull_request:                 # deneme: videoyu yapar, sıraya göndermez
+  pull_request:                 # deneme: videoyu yapar. Geçerse ve yalnızca yeni bölüm ekliyorsa gerisini birlestir.yml yapar
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ["kanallar/*/*/*/bolum.yml"]
   workflow_dispatch:
     inputs:
@@ -52,8 +53,7 @@ jobs:
           python uretim/onaya_gonder.py taslak "$BOLUM" >> "$GITHUB_OUTPUT"
       - env: {ETIKET: "${{ steps.t.outputs.etiket }}"}
         run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
-      - name: Yayın sırasına gönder
-        if: github.event_name != 'pull_request'
+      - name: Raporu yaz, deneme değilse yayın sırasına gönder
         env: {ETIKET: "${{ steps.t.outputs.etiket }}"}
         run: python uretim/onaya_gonder.py gonder "$BOLUM" "$ETIKET"
   film:

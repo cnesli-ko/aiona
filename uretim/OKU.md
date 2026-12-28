@@ -1,6 +1,6 @@
 # Video üretimi
 
-Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar. Kontrollerden geçen video kendiliğinden yayın sırasına girer ve `yayin.yml` sıradaki saatte yayınlar, ayrıca onay istenmez. Geçemeyen video sıraya girmez. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
+Yeni bölüm için değişiklik isteği açılınca GitHub videoyu kendisi yapar. Kontrollerden geçerse isteği de kendisi birleştirir. Kontrollerden geçen video kendiliğinden yayın sırasına girer ve `yayin.yml` sıradaki saatte yayınlar (Short her gün New York saatiyle 18:17, uzun video Pazartesi İstanbul saatiyle 00:17), ayrıca onay istenmez. Geçemeyen video sıraya girmez, isteği açık kalır. Her yeni video yayından önce sırada en az 12 saat bekler (`en_erken`), sahip isterse durdurur. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
 
 Sıraya giren her video için sahibe "Yayın sırasında" başlıklı bir sayfa (konu) açılır: video, tahmini yayın saati ve kontrol raporu oradadır. Sahip `dur` yazarsa video yayınlanmaz, `devam` yazarsa yeniden sıraya girer. Yalnızca sahibin kendi yazdığı yorum geçerlidir.
 
@@ -30,7 +30,8 @@ Süre `sure` ile yazılır ya da sesin ürettiği dosyadan okunur (`sure_dosya: 
 1. `rehber/paris` klasörünü örnek al, yeni yerin klasörünü aç. Fotoğraf seçimi, çizimler ve ölçüler o yere özeldir, kopyalanmaz.
 2. Her bilgiyi ve fotoğraf lisansını kontrol edip `kaynaklar.txt` dosyasına yaz. Haritada OpenStreetMap adı görünür kalmalı.
 3. `python uretim/uret.py kanallar/aiona/rehber/<yer> --metin` metni ve okunuşları denetler. `--metin` olmadan videoyu yapar.
-4. Değişiklik isteği aç. GitHub deneme videosunu yapar ama sıraya göndermez. Deneme videosunu izle: kontroller bozukluğu yakalar, zevki ve bilgi yanlışını yakalamaz. Sahip birleştirince asıl video üretilir ve sıraya girer, bu yüzden birleştirme metnin son onayıdır.
+4. Değişiklik isteği aç. Kontroller bozukluğu yakalar, zevki ve bilgi yanlışını yakalamaz. Bu yüzden videoyu önce kendin izlemek istiyorsan isteği **taslak** (draft) olarak aç: GitHub videoyu yapar ama birleştirmez. Hazır olunca "Ready for review" yap, video yeniden üretilir ve geçerse kendiliğinden sıraya girer.
+5. Kendiliğinden birleşme yalnızca isteğin bütün dosyaları yeni bölüm klasörünün içindeyse olur. `uretim/`, `kit/`, saatler ya da var olan bir bölüm değişiyorsa istek sahibin birleştirmesini bekler. Ortak bir şey de değişecekse onu ayrı istekte gönder.
 
 Kurulum: `pip install -r uretim/requirements.txt`, `playwright install chromium-headless-shell`, `apt install ffmpeg fluidsynth musescore-general-soundfont`, `bash uretim/modeller.sh`.
 
