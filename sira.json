@@ -140,5 +140,26 @@
     "video": "s06-newyork-1883.mp4",
     "cover": "s06-newyork-1883-kapak.jpg",
     "approved": false
+  },
+  {
+    "id": "l01-venice",
+    "kind": "long",
+    "title": "Venice at Night | 432 Hz Sleep Music & Canal Sounds #sleepmusic #venice",
+    "description": "aciklamalar/l01-venice.txt",
+    "tags": [
+      "venice",
+      "sleep music",
+      "432 hz",
+      "grand canal",
+      "rain sounds",
+      "italian music",
+      "relaxing music",
+      "venice at night",
+      "history",
+      "aiona"
+    ],
+    "video": "l01-venice.mp4",
+    "cover": "l01-venice-kapak.jpg",
+    "approved": true
   }
 ]
