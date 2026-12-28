@@ -1,8 +1,5 @@
 name: AIONA Shorts (günde 2)
 on:
-  schedule:
-    - cron: "0 13 * * *"   # 16:00 Istanbul / 08:00 New York
-    - cron: "0 22 * * *"   # 01:00 Istanbul / 17:00 New York
   workflow_dispatch:
     inputs:
       series: {description: "Seri (boş = otomatik)", required: false}

@@ -1,7 +1,5 @@
 name: AIONA uzun video (haftada 1)
 on:
-  schedule:
-    - cron: "0 16 * * 4"   # Her Perşembe 19:00 Istanbul
   workflow_dispatch:
     inputs:
       series: {description: "PORTALS JOURNEY / SLEEP / RESET (boş = otomatik)", required: false}
