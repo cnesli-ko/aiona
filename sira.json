@@ -63,7 +63,7 @@
     ],
     "video": "r01-paris-eyfel.mp4",
     "cover": "r01-paris-eyfel-kapak.jpg",
-    "approved": false
+    "approved": true
   },
   {
     "id": "s03-sydney-1973",
@@ -82,7 +82,7 @@
     ],
     "video": "s03-sydney-1973.mp4",
     "cover": "s03-sydney-1973-kapak.jpg",
-    "approved": false
+    "approved": true
   },
   {
     "id": "s04-tokyo-1923",
@@ -101,7 +101,7 @@
     ],
     "video": "s04-tokyo-1923.mp4",
     "cover": "s04-tokyo-1923-kapak.jpg",
-    "approved": false
+    "approved": true
   },
   {
     "id": "s05-istanbul-1545",
