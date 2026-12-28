@@ -1,6 +1,6 @@
 # Video üretimi
 
-Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar ve depo sahibine "Onayını bekliyor" başlıklı bir konu açar. Sahip `onay` yazarsa video yayın sırasına girer, `ret` yazarsa konu kapanır. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
+Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar ve depo sahibine "Onayını bekliyor" başlıklı bir konu açar. Video taslak olarak durur, yalnızca sahip görür. Sahip `onay` yazarsa video yayın sırasına girer, `ret` yazarsa konu kapanır. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
 
 | Yer | Ne işe yarar |
 |---|---|
@@ -8,6 +8,9 @@ Metni onaylanan bölüm ana dala girince GitHub videoyu kendisi yapar ve depo sa
 | `kanallar/<kanal>/rehber/<yer>/bolum.yml` | Bölümün metni, altyazıları, zamanları, sesleri, özet kartı, başlığı ve açıklaması |
 | `.../sayfalar.html`, `sahneler.js`, `img/` | O yere özel tasarlanan sayfalar, çizimler ve fotoğraflar |
 | `uretim/` | Her bölümde ortak olan üretim: ses, müzik, kareler, kurgu, kontrol |
+
+## Film: uzun uyku videoları ve hikâyeler
+`bolum.yml` içinde `film: film.py` varsa bölüm kendi çizim programını getirir: `W`, `H`, `FPS` ve `frame(t)`. GitHub filmi `parca` kadar işe böler, hepsi aynı anda çizilir, sonra `ses.komutlar` sesi üretir ve parçalar birleşir. Örnek: `uzun/venedik`. Çizim her karede yalnızca `t` değerine bağlı olmalı.
 
 ## Yeni rehber
 1. `rehber/paris` klasörünü örnek al, yeni yerin klasörünü aç. Fotoğraf seçimi, çizimler ve ölçüler o yere özeldir, kopyalanmaz.

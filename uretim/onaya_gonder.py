@@ -1,29 +1,44 @@
-"""Biten videoyu GitHub'da ön sürüm olarak saklar ve depo sahibine onay konusu açar. Hiçbir şey yayınlamaz."""
+"""Biten videoyu GitHub'da taslak sürüm olarak saklar (yalnızca depo sahibi görür) ve sahibe onay konusu açar. Hiçbir şey yayınlamaz.
+Kullanım: taslak <bölüm> | klasor <bölüm> | yukle <bölüm> <etiket> | konu <bölüm> <etiket>"""
 import json, os, subprocess, sys
 
 from ortak import Bolum
 from yayin_kontrol import kontrol
 
-b = Bolum(sys.argv[1])
-depo, kosu = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_NUMBER"]
-etiket = f"onay-{b.id}-{kosu}"
+is_, b = sys.argv[1], Bolum(sys.argv[2])
+v, depo = b.veri, os.environ.get("GITHUB_REPOSITORY", "")
+kontrol(v)
 
 
 def gh(*a):
-    return subprocess.run(["gh", *a], check=True, capture_output=True, text=True).stdout.strip()
+    s = subprocess.run(["gh", *a, "--repo", depo], capture_output=True, text=True)
+    if s.returncode:
+        raise SystemExit(f"gh {a[0]} {a[1]}: {s.stderr}")
+    return s.stdout.strip()
 
 
-v = b.veri
-kontrol(v)
-gh("release", "create", etiket, str(b.cikti / f"{b.id}.mp4"), str(b.cikti / f"{b.id}-kapak.jpg"), str(b.cikti / f"{b.id}-kareler.jpg"), "--repo", depo, "--prerelease",
-   "--target", os.environ["GITHUB_SHA"], "--title", f"Onay bekliyor: {v['ad']}", "--notes", "Henüz yayınlanmadı, onay bekliyor.")
-kunye = json.dumps(dict(bolum=str(sys.argv[1]).strip("/"), etiket=etiket))
-rapor = (b.cikti / "rapor.md").read_text(encoding="utf-8")
-govde = f"""@{depo.split('/')[0]}, **{v['ad']}** hazır.
+def taslak():
+    etiket = f"{'deneme' if os.environ['DENEME'] == 'true' else 'onay'}-{b.id}-{os.environ['GITHUB_RUN_NUMBER']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+    gh("release", "create", etiket, "--draft", "--title", f"{'Deneme' if etiket.startswith('deneme') else 'Onay bekliyor'}: {v['ad']}",
+       "--notes", "Yayınlanmadı. Bu taslağı yalnızca depo sahibi görür.")
+    print("etiket=" + etiket)
+    print("siralar=" + json.dumps(list(range(v.get("parca", 1)))))
 
-▶️ [Videoyu indir ve izle](https://github.com/{depo}/releases/download/{etiket}/{b.id}.mp4)
 
-![Videodan kareler](https://github.com/{depo}/releases/download/{etiket}/{b.id}-kareler.jpg)
+def yukle(etiket):
+    gh("release", "upload", etiket, *(str(b.cikti / f"{b.id}{ek}") for ek in (".mp4", "-kapak.jpg", "-kareler.jpg")), "--clobber")
+    for ad in json.loads(gh("release", "view", etiket, "--json", "assets"))["assets"]:
+        if ad["name"].startswith("parca-"):
+            gh("release", "delete-asset", etiket, ad["name"], "--yes")
+
+
+def konu(etiket):
+    adres = json.loads(gh("release", "view", etiket, "--json", "url"))["url"]
+    kunye = json.dumps(dict(bolum=sys.argv[2].strip("/"), etiket=etiket))
+    rapor = (b.cikti / "rapor.md").read_text(encoding="utf-8")
+    print(gh("issue", "create", "--title", f"Onayını bekliyor: {v['ad']}", "--body", f"""@{depo.split('/')[0]}, **{v['ad']}** hazır.
+
+▶️ [Videoyu, kapağı ve kareleri aç]({adres}) (sayfayı yalnızca sen görebilirsin, videoya dokununca iner)
 
 **Başlık:** {v['baslik']}
 
@@ -31,5 +46,14 @@ govde = f"""@{depo.split('/')[0]}, **{v['ad']}** hazır.
 
 {rapor}
 
-<!-- uretim {kunye} -->"""
-print(gh("issue", "create", "--repo", depo, "--title", f"Onayını bekliyor: {v['ad']}", "--body", govde))
+<!-- uretim {kunye} -->"""))
+
+
+if is_ == "taslak":
+    taslak()
+elif is_ == "klasor":
+    print(b.cikti)
+elif is_ == "yukle":
+    yukle(sys.argv[3])
+elif is_ == "konu":
+    konu(sys.argv[3])

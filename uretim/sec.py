@@ -1,6 +1,8 @@
 """Hangi bölümler üretilecek? Elle seçilen bölüm ya da son değişiklikte eklenen/değişen bölümler."""
 import json, os, pathlib, re, subprocess
 
+import yaml
+
 secilen, once = os.environ.get("SECILEN", "").strip().strip("/"), os.environ.get("ONCE", "")
 if secilen:
     adaylar = [secilen]
@@ -12,4 +14,6 @@ else:
 tamam = [a for a in adaylar if re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", a) and pathlib.Path(a, "bolum.yml").is_file()]
 if secilen and not tamam:
     raise SystemExit(f"Bölüm bulunamadı: {secilen}")
-print("bolumler=" + json.dumps(tamam))
+film = [a for a in tamam if yaml.safe_load(pathlib.Path(a, "bolum.yml").read_text(encoding="utf-8")).get("film")]
+print("rehberler=" + json.dumps([a for a in tamam if a not in film]))
+print("filmler=" + json.dumps(film))

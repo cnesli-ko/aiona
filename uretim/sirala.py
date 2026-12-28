@@ -15,16 +15,17 @@ def gh(*a):
     subprocess.run(["gh", *a, "--repo", depo], check=True)
 
 
+kunye = json.loads(re.search(r"<!-- uretim (\{.*?\}) -->", os.environ["METIN"]).group(1))
+if not re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", kunye["bolum"]) or not re.fullmatch(r"onay-[\w-]+", kunye["etiket"]):
+    raise SystemExit("Künye bozuk.")
 yorum = os.environ["YORUM"].strip().strip(".!`").replace("İ", "i").lower()
 if yorum == "ret":
     gh("issue", "close", konu, "--reason", "not planned", "--comment", "Tamam, bu video yayınlanmayacak.")
+    gh("release", "delete", kunye["etiket"], "--yes")
     raise SystemExit
 if yorum not in ("onay", "onaylıyorum", "onayliyorum", "onayladım", "onayladim"):
     print("Onay ya da ret değil, bir şey yapılmadı.")
     raise SystemExit
-kunye = json.loads(re.search(r"<!-- uretim (\{.*?\}) -->", os.environ["METIN"]).group(1))
-if not re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", kunye["bolum"]) or not re.fullmatch(r"onay-[\w-]+", kunye["etiket"]):
-    raise SystemExit("Künye bozuk.")
 b = yaml.safe_load((KOK / kunye["bolum"] / "bolum.yml").read_text(encoding="utf-8"))
 kontrol(b)
 sira = json.loads((V / "sira.json").read_text(encoding="utf-8"))
@@ -45,3 +46,4 @@ sira.append(dict(id=b["id"], kind=b.get("yayin", "short"), title=b["baslik"], de
 for c in (["add", "-A"], ["commit", "-m", f"sıra: {b['id']} onaylandı"], ["pull", "--rebase"], ["push"]):
     subprocess.run(["git", *c], check=True, cwd=V)
 gh("issue", "close", konu, "--comment", "Onayladığın video yayın sırasına girdi. Sırası gelince kendiliğinden yayınlanacak.")
+gh("release", "delete", kunye["etiket"], "--yes")

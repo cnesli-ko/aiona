@@ -9,29 +9,31 @@ on:
   workflow_dispatch:
     inputs:
       bolum: {description: "Bölüm klasörü, örnek: kanallar/aiona/rehber/paris", required: true}
-permissions: {contents: read}
+permissions: {contents: write, issues: write}
 jobs:
   sec:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    outputs: {bolumler: "${{ steps.s.outputs.bolumler }}"}
+    outputs: {rehberler: "${{ steps.s.outputs.rehberler }}", filmler: "${{ steps.s.outputs.filmler }}"}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml==6.0.3
       - id: s
         env: {SECILEN: "${{ inputs.bolum }}", ONCE: "${{ github.event.pull_request.base.sha || github.event.before }}"}
-        run: python3 uretim/sec.py >> "$GITHUB_OUTPUT"
-  uret:
+        run: python uretim/sec.py >> "$GITHUB_OUTPUT"
+  rehber:
     needs: sec
-    if: needs.sec.outputs.bolumler != '[]'
+    if: needs.sec.outputs.rehberler != '[]'
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix: {bolum: "${{ fromJSON(needs.sec.outputs.bolumler) }}"}
+      matrix: {bolum: "${{ fromJSON(needs.sec.outputs.rehberler) }}"}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    permissions: {contents: write, issues: write}
-    env: {BOLUM: "${{ matrix.bolum }}"}
+    env: {BOLUM: "${{ matrix.bolum }}", GH_TOKEN: "${{ github.token }}", DENEME: "${{ github.event_name == 'pull_request' }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,10 +46,22 @@ jobs:
       - run: bash uretim/modeller.sh
       - name: Videoyu yap
         run: python uretim/uret.py "$BOLUM"
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request'
-        with: {name: "deneme-${{ strategy.job-index }}", path: "out/*/r*.*", retention-days: 3}
+      - name: Taslak olarak sakla
+        id: t
+        run: |
+          python uretim/onaya_gonder.py taslak "$BOLUM" >> "$GITHUB_OUTPUT"
+      - env: {ETIKET: "${{ steps.t.outputs.etiket }}"}
+        run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
       - name: Onaya gönder
         if: github.event_name != 'pull_request'
-        env: {GH_TOKEN: "${{ github.token }}"}
-        run: python uretim/onaya_gonder.py "$BOLUM"
+        env: {ETIKET: "${{ steps.t.outputs.etiket }}"}
+        run: python uretim/onaya_gonder.py konu "$BOLUM" "$ETIKET"
+  film:
+    needs: sec
+    if: needs.sec.outputs.filmler != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: {bolum: "${{ fromJSON(needs.sec.outputs.filmler) }}"}
+    uses: ./.github/workflows/film.yml
+    with: {bolum: "${{ matrix.bolum }}", deneme: "${{ github.event_name == 'pull_request' }}"}

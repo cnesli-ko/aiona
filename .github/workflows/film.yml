@@ -1,0 +1,51 @@
+name: Film üret
+# Kendi çizim programı olan bölümler. Filmi parçalara böler, parçalar aynı anda ayrı bilgisayarlarda çizilir.
+on:
+  workflow_call:
+    inputs:
+      bolum: {type: string, required: true}
+      deneme: {type: boolean, required: true}
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    outputs: {etiket: "${{ steps.h.outputs.etiket }}", siralar: "${{ steps.h.outputs.siralar }}"}
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", DENEME: "${{ inputs.deneme }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml==6.0.3
+      - id: h
+        run: python uretim/onaya_gonder.py taslak "$BOLUM" >> "$GITHUB_OUTPUT"
+  parca:
+    needs: hazirla
+    strategy:
+      max-parallel: 18
+      matrix: {sira: "${{ fromJSON(needs.hazirla.outputs.siralar) }}"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", SIRA: "${{ matrix.sira }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
+      - run: pip install -r uretim/requirements-film.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: python uretim/film.py parca "$BOLUM" "$SIRA"
+      - run: gh release upload "$ETIKET" out/*/parca-*.mp4 --clobber
+  birlestir:
+    needs: [hazirla, parca]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
+      - run: pip install -r uretim/requirements-film.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth musescore-general-soundfont
+      - run: gh release download "$ETIKET" --pattern "parca-*.mp4" --dir "$(python uretim/onaya_gonder.py klasor "$BOLUM")"
+      - run: python uretim/film.py birlestir "$BOLUM"
+      - run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
+      - if: ${{ !inputs.deneme }}
+        run: python uretim/onaya_gonder.py konu "$BOLUM" "$ETIKET"
