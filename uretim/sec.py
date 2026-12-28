@@ -14,6 +14,12 @@ else:
 tamam = [a for a in adaylar if re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", a) and pathlib.Path(a, "bolum.yml").is_file()]
 if secilen and not tamam:
     raise SystemExit(f"Bölüm bulunamadı: {secilen}")
-film = [a for a in tamam if yaml.safe_load(pathlib.Path(a, "bolum.yml").read_text(encoding="utf-8")).get("film")]
+def oku(a):
+    return yaml.safe_load(pathlib.Path(a, "bolum.yml").read_text(encoding="utf-8"))
+
+
+if not secilen and os.environ.get("DENEME") != "true":
+    tamam = [a for a in tamam if not oku(a).get("kuyrukta")]
+film = [a for a in tamam if oku(a).get("film")]
 print("rehberler=" + json.dumps([a for a in tamam if a not in film]))
 print("filmler=" + json.dumps(film))

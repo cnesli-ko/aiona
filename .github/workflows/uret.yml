@@ -22,7 +22,7 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install pyyaml==6.0.3
       - id: s
-        env: {SECILEN: "${{ inputs.bolum }}", ONCE: "${{ github.event.pull_request.base.sha || github.event.before }}"}
+        env: {SECILEN: "${{ inputs.bolum }}", ONCE: "${{ github.event.before || github.event.pull_request.base.sha }}", DENEME: "${{ github.event_name == 'pull_request' }}"}
         run: python uretim/sec.py >> "$GITHUB_OUTPUT"
   rehber:
     needs: sec

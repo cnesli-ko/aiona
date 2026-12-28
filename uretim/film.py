@@ -1,14 +1,36 @@
 """Kendi çizim programı olan bölümler (uzun uyku videoları, hikâyeler). Bölümün film.py dosyası W, H, FPS ve frame(t) verir.
-Kullanım: python uretim/film.py parca <bölüm> <sıra>     filmin bir parçasını çizer (her parça ayrı bilgisayarda çalışabilir)
-          python uretim/film.py birlestir <bölüm>         sesi üretir, parçaları birleştirir, kontrol eder"""
-import argparse, importlib.util, json, os, re, subprocess, sys
+Kullanım: python uretim/film.py uc <bölüm> <sıra>         uc_boyut listesindeki bir 3D işini yapar
+          python uretim/film.py ses <bölüm>               sesi ve zaman çizelgesini üretir
+          python uretim/film.py parca <bölüm> <sıra>      filmin bir parçasını çizer (her parça ayrı bilgisayarda çalışabilir)
+          python uretim/film.py birlestir <bölüm>         parçaları ve sesi birleştirir, kontrol eder"""
+import argparse, importlib.util, json, os, re, shlex, subprocess, sys, tarfile
 from concurrent.futures import ProcessPoolExecutor
 
-from ortak import Bolum
+from ortak import MODEL, Bolum
 from yayin_kontrol import kontrol
 
 RENK = ["-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 CEVIR = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+
+
+def ortam(b):
+    """Bölüm programlarının gördüğü klasörler."""
+    for ad in ("ses", "uc/k", "uc/t"):
+        (b.cikti / ad).mkdir(parents=True, exist_ok=True)
+    os.environ.update(BOLUM_YOLU=str(b.yol), SES_CIKTI=str(b.cikti / "ses"), UC_CIKTI=str(b.cikti / "uc"), KOKORO=str(MODEL / "kokoro-multi-lang-v1_0"))
+
+
+def calistir(b, komut):
+    print(komut, flush=True)
+    subprocess.run([sys.executable, *shlex.split(komut)], check=True, cwd=b.yol)
+
+
+def paketle(b):
+    """Diğer bilgisayarlara yalnızca bitmiş ses ve zaman dosyaları gider."""
+    ses = b.cikti / "ses"
+    with tarfile.open(b.cikti / "ses.tar", "w") as t:
+        for d in [ses / b.veri["ses"]["dosya"], *sorted(ses.glob("*.json"))]:
+            t.add(d, f"ses/{d.name}")
 
 
 def ciz(yol, dosya, bas, son, crf, kapak):
@@ -36,13 +58,21 @@ def ciz(yol, dosya, bas, son, crf, kapak):
     return dosya["cikti"]
 
 
+def kare_sayisi(b, fps):
+    """Süre bolum.yml içinde yazılıdır ya da sesin ürettiği dosyadan okunur (sure_dosya: tl2.json:END)."""
+    sure = b.veri.get("sure")
+    if sure is None:
+        dosya, alan = b.veri["sure_dosya"].split(":")
+        sure = json.loads((b.cikti / "ses" / dosya).read_text(encoding="utf-8"))[alan]
+    return round(sure * fps)
+
+
 def parca(b, sira):
     v, fps = b.veri, b.veri.get("fps", 24)
-    if v["sure"] % v["parca"]:
-        raise SystemExit("sure, parca sayısına tam bölünmeli.")
-    boy = v["sure"] // v["parca"] * fps
+    toplam = kare_sayisi(b, fps)
+    bas, son = (round(toplam * k / v["parca"]) for k in (sira, sira + 1))
     is_ = os.cpu_count() or 2
-    sinir = [sira * boy + round(boy * k / is_) for k in range(is_ + 1)]
+    sinir = [bas + round((son - bas) * k / is_) for k in range(is_ + 1)]
     kapak = str(b.yol / v["kapak"]) if v.get("kapak") else None
     with ProcessPoolExecutor(is_) as h:
         isler = [h.submit(ciz, str(b.yol), dict(film=v["film"], cikti=str(b.cikti / f"dilim-{sira:03d}-{k}.mp4")), sinir[k], sinir[k + 1], v.get("crf", 19), kapak)
@@ -60,21 +90,18 @@ def ekle(b, dosyalar, hedef, *ek):
 def birlestir(b):
     v = b.veri
     ses = b.cikti / "ses"
-    ses.mkdir(exist_ok=True)
-    for komut in v["ses"]["komutlar"]:
-        print("Ses:", komut, flush=True)
-        subprocess.run([sys.executable, str(b.yol / komut)], check=True, env=dict(os.environ, SES_CIKTI=str(ses)))
     parcalar = sorted(b.cikti.glob("parca-*.mp4"))
     if len(parcalar) != v["parca"]:
         raise SystemExit(f"{v['parca']} parça beklenirken {len(parcalar)} parça var.")
     video = b.cikti / f"{b.id}.mp4"
     ekle(b, parcalar, video, "-i", str(ses / v["ses"]["dosya"]), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart")
     fps = v.get("fps", 24)
+    sure = kare_sayisi(b, fps) / fps
     if v.get("kapak"):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(b.yol / v["kapak"]), "-q:v", "2", str(b.cikti / f"{b.id}-kapak.jpg")], check=True)
-    denetle(b, video, v["sure"], fps)
+    denetle(b, video, sure, fps)
     n = 6
-    girdi = [x for k in range(n) for x in ("-ss", str(round(v["sure"] * (k + .5) / n, 2)), "-i", str(video))]
+    girdi = [x for k in range(n) for x in ("-ss", str(round(sure * (k + .5) / n, 2)), "-i", str(video))]
     subprocess.run(["ffmpeg", "-y", "-v", "error", *girdi, "-filter_complex", "".join(f"[{k}:v]scale=640:-2,setsar=1[k{k}];" for k in range(n))
                     + "[k0][k1][k2]hstack=3[a];[k3][k4][k5]hstack=3[b];[a][b]vstack", "-frames:v", "1", str(b.cikti / f"{b.id}-kareler.jpg")], check=True)
 
@@ -104,10 +131,20 @@ def denetle(b, video, sure, fps):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("is_", choices=["parca", "birlestir"])
+    ap.add_argument("is_", choices=["uc", "ses", "parca", "birlestir"])
     ap.add_argument("bolum")
     ap.add_argument("sira", type=int, nargs="?")
     a = ap.parse_args()
     b = Bolum(a.bolum)
     kontrol(b.veri)
-    parca(b, a.sira) if a.is_ == "parca" else birlestir(b)
+    ortam(b)
+    if a.is_ == "uc":
+        calistir(b, b.veri["uc_boyut"][a.sira])
+    elif a.is_ == "ses":
+        for komut in b.veri["ses"]["komutlar"]:
+            calistir(b, komut)
+        paketle(b)
+    elif a.is_ == "parca":
+        parca(b, a.sira)
+    else:
+        birlestir(b)

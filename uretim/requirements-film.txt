@@ -7,3 +7,6 @@ PyYAML==6.0.3
 pillow==13.0.0
 opencv-python-headless==5.1.0.95
 OpenEXR==3.5.5
+pyworld==0.3.5
+sherpa-onnx-core==2.0.4
+sherpa-onnx==2.0.4

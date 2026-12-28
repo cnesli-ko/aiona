@@ -1,0 +1,42 @@
+# Paris hikâyesi: Émile ve Lucie, 31 Aralık 1909. Yeni hikâyeler için örnek.
+# Sıra: uc_boyut işleri (Blender) ve ses aynı anda, sonra parçalar, sonra birleştirme.
+id: s02-paris-1909
+ad: Paris 1909 hikâyesi
+yayin: short
+baslik: "This Paris Tower Ran Out of Time on New Year's Eve 1909 #paris #history"
+etiketler: [eiffel tower, paris, paris history, 1909, love story, morse code, short story, time travel, architecture, aiona]
+film: film.py
+kapak: kapak.png
+sure_dosya: tl2.json:END
+parca: 3
+crf: 20
+kuyrukta: true        # sıraya elle eklendi, ana dalda kendiliğinden yeniden üretilmez
+uc_boyut:
+  - uc/plates.py far
+  - uc/plates.py arch
+  - uc/plates.py room
+  - uc/rend2.py 1
+  - uc/rend2.py 3
+  - uc/rend2.py 10
+  - uc/rend2.py 11
+ses:
+  komutlar: [ses/voices.py, ses/tl3.py, ses/music.py, ses/sfx.py, ses/mix.py]
+  dosya: mix.wav
+aciklama: |
+  The Eiffel Tower in Paris was never meant to stay. It opened in 1889 with a permit for twenty years. In this story, Aiona goes back to the last night of 1909, when that time was running out, and meets Lucie, who is waiting in the snow for Émile.
+
+  THE TRUE PART
+  1889: the tower opens for the World's Fair with a 20-year permit.
+  1909: the army builds a permanent radio station under the lawn of the Champ de Mars.
+  January 1, 1910: the tower gets 70 more years. Its radio had made it too useful to lose.
+
+  HOW TO SEE IT
+  Champ de Mars, 7th arrondissement, Paris. For the view in this video, stand on the lawn side and walk straight toward the arch. After dark the tower sparkles for five minutes at the start of every hour. The last sparkle depends on the season, so check the tower's website before you go.
+
+  The tower, the radio station and the dates are real. Aiona, Lucie, Émile and the light that spells her name are fiction. The scenes are our own 3D and animation work, the radio room is imagined, and the narration is a synthetic voice.
+
+  Where should the key open next? Write a place in the comments.
+  Like, save and subscribe to travel with Aiona, with tips and festivals from every place she visits.
+
+  Photographs: Library of Congress, Photochrom Print Collection, National Photo Company Collection and Bain Collection (no known restrictions). Images were graded and animated.
+  Music: original score.

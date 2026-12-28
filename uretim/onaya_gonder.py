@@ -23,12 +23,13 @@ def taslak():
        "--notes", "Yayınlanmadı. Bu taslağı yalnızca depo sahibi görür.")
     print("etiket=" + etiket)
     print("siralar=" + json.dumps(list(range(v.get("parca", 1)))))
+    print("uclar=" + json.dumps(list(range(len(v.get("uc_boyut", []))))))
 
 
 def yukle(etiket):
     gh("release", "upload", etiket, *(str(b.cikti / f"{b.id}{ek}") for ek in (".mp4", "-kapak.jpg", "-kareler.jpg")), "--clobber")
     for ad in json.loads(gh("release", "view", etiket, "--json", "assets"))["assets"]:
-        if ad["name"].startswith("parca-"):
+        if ad["name"].startswith(("parca-", "uc-", "ses.")):
             gh("release", "delete-asset", etiket, ad["name"], "--yes")
 
 
