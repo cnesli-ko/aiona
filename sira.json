@@ -44,5 +44,25 @@
     "video": "s02-paris-1909.mp4",
     "cover": "s02-paris-1909-kapak.jpg",
     "approved": true
+  },
+  {
+    "id": "r01-paris-eyfel",
+    "kind": "short",
+    "title": "Paris Travel Guide: The Eiffel Tower Detail Many People Miss #paris #travel",
+    "description": "aciklamalar/r01-paris-eyfel.txt",
+    "tags": [
+      "paris",
+      "eiffel tower",
+      "travel guide",
+      "paris travel",
+      "champ de mars",
+      "bir hakeim",
+      "architecture",
+      "hidden details",
+      "aiona"
+    ],
+    "video": "r01-paris-eyfel.mp4",
+    "cover": "r01-paris-eyfel-kapak.jpg",
+    "approved": true
   }
 ]
