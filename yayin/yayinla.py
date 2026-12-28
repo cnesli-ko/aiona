@@ -1,11 +1,13 @@
-"""Yayın sırası: onaylı bir sonraki videoyu GitHub Release'ten indirip YouTube'a herkese açık yükler.
+"""Yayın sırası: onaylı bir sonraki videoyu YouTube'a herkese açık yükler.
+Sıra (sira.json), açıklamalar ve videolar deponun `videolar` dalında durur, iş onu videolar/ klasörüne açar.
+100 MB'tan büyük video ad.mp4.part00, ad.mp4.part01... diye bölünür, burada birleştirilir.
 Kullanım: python yayin/yayinla.py short|long [--dry-run]"""
-import argparse, datetime, json, os, pathlib, subprocess, sys
+import argparse, datetime, json, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-QUEUE = ROOT / "yayin" / "sira.json"
-RELEASE = "videolar"
+DATA = ROOT / "videolar"
+QUEUE = DATA / "sira.json"
 
 
 def load():
@@ -28,7 +30,7 @@ def check(item):
     title = item["title"]
     if len(title) > 100:
         raise SystemExit(f"Başlık 100 karakteri geçiyor: {title}")
-    text = (ROOT / "yayin" / item["description"]).read_text(encoding="utf-8").strip()
+    text = (DATA / item["description"]).read_text(encoding="utf-8").strip()
     if "#" in text:
         raise SystemExit("Açıklamada etiket olmamalı, etiketler başlıkta durur.")
     if len(text.encode("utf-8")) > 5000:
@@ -37,15 +39,21 @@ def check(item):
 
 
 def fetch(name, out):
-    subprocess.run(["gh", "release", "download", RELEASE, "--pattern", name, "--dir", str(out), "--clobber"], check=True)
+    if (DATA / name).is_file():
+        return DATA / name
+    parts = sorted(DATA.glob(name + ".part*"))
+    if not parts:
+        raise SystemExit(f"{name} videolar dalında yok.")
+    with open(out / name, "wb") as f:
+        for part in parts:
+            with open(part, "rb") as p:
+                shutil.copyfileobj(p, f)
     return out / name
 
 
 def commit(message):
-    subprocess.run(["git", "add", str(QUEUE)], check=True, cwd=ROOT)
-    subprocess.run(["git", "commit", "-m", message], check=True, cwd=ROOT)
-    subprocess.run(["git", "pull", "--rebase"], check=True, cwd=ROOT)
-    subprocess.run(["git", "push"], check=True, cwd=ROOT)
+    for cmd in (["add", "sira.json"], ["commit", "-m", message], ["pull", "--rebase"], ["push"]):
+        subprocess.run(["git", *cmd], check=True, cwd=DATA)
 
 
 def privacy_of(yt, vid):

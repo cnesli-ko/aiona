@@ -15,17 +15,18 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: videolar, path: videolar}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - name: Sıradaki videoyu yayınla
         env:
-          GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           KIND: ${{ inputs.kind || (github.event.schedule == '17 21 * * 0' && 'long' || 'short') }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
-          git config user.name "aion-bot"; git config user.email "aion-bot@users.noreply.github.com"
+          git config --global user.name "aion-bot"; git config --global user.email "aion-bot@users.noreply.github.com"
           python yayin/yayinla.py "$KIND" $DRY
