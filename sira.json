@@ -121,5 +121,24 @@
     "video": "s05-istanbul-1545.mp4",
     "cover": "s05-istanbul-1545-kapak.jpg",
     "approved": false
+  },
+  {
+    "id": "s06-newyork-1883",
+    "kind": "short",
+    "title": "The Woman Who Finished New York's Brooklyn Bridge #newyork #history",
+    "description": "aciklamalar/s06-newyork-1883.txt",
+    "tags": [
+      "new york",
+      "brooklyn bridge",
+      "emily roebling",
+      "women in history",
+      "history",
+      "architecture",
+      "travel",
+      "story"
+    ],
+    "video": "s06-newyork-1883.mp4",
+    "cover": "s06-newyork-1883-kapak.jpg",
+    "approved": false
   }
 ]
