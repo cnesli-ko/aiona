@@ -68,7 +68,10 @@
     "video": "r01-paris-eyfel.mp4",
     "cover": "r01-paris-eyfel-kapak.jpg",
     "approved": true,
-    "status": "uploading"
+    "status": "published",
+    "video_id": "wfqlTejUFAg",
+    "published_at": "2026-12-28T23:58:26+00:00",
+    "privacy": "public"
   },
   {
     "id": "s03-sydney-1973",
