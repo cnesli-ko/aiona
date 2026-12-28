@@ -66,11 +66,23 @@ def privacy_of(yt, vid):
         return None
 
 
+def show_channel(yt):
+    """Anahtarın hangi kanala ait olduğunu yazar. longUploadsStatus 'allowed' ise kanal telefonla doğrulanmıştır."""
+    try:
+        for c in yt.channels().list(part="snippet,status", mine=True).execute().get("items", []):
+            print("Kanal:", c["snippet"]["title"], "|", c["id"], "| longUploadsStatus:", c["status"].get("longUploadsStatus"))
+    except Exception as e:
+        print("Kanal okunamadı:", e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["short", "long"])
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    if a.dry_run:
+        from liminal import youtube
+        show_channel(youtube.client())
     items = load()
     item = next_item(items, a.kind)
     if not item:
