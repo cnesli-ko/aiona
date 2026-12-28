@@ -23,5 +23,26 @@
     "video_id": "b8ncpqydoWo",
     "published_at": "2026-12-28T03:20:49+00:00",
     "privacy": "public"
+  },
+  {
+    "id": "s02-paris-1909",
+    "kind": "short",
+    "title": "This Paris Tower Ran Out of Time on New Year's Eve 1909 #paris #history",
+    "description": "aciklamalar/s02-paris-1909.txt",
+    "tags": [
+      "eiffel tower",
+      "paris",
+      "paris history",
+      "new year's eve",
+      "1909",
+      "morse code",
+      "love story",
+      "architecture",
+      "short story",
+      "aiona"
+    ],
+    "video": "s02-paris-1909.mp4",
+    "cover": "s02-paris-1909-kapak.jpg",
+    "approved": true
   }
 ]
