@@ -1,6 +1,6 @@
 """Parse MakeHuman CC0 data (base.obj, .target, rig) with numpy. Output: metres, Z up, facing +Y."""
-import numpy as np, json, os
-D=os.environ['MAKEHUMAN']+'/makehuman/data/'
+import numpy as np, json, os, pathlib
+D=str(pathlib.Path(__file__).resolve().parents[1]/'makehuman')+'/'
 T=D+'targets/'
 def load_base():
     V=[];F=[];G={};cur=None

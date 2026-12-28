@@ -3,3 +3,4 @@ Fotoğraflar (Library of Congress, bilinen kısıtlama yok): 2001698579 (Photoch
 Yazı tipleri: Anton, Inter, Caveat (OFL), Homemade Apple (Apache 2.0)
 Müzik ve sesler: özgün; ses bankası MuseScore General (MIT)
 Seslendirme: Kokoro (Apache 2.0)
+- Siluetlerin beden verisi: MakeHuman (CC0), kit/karakter/makehuman
