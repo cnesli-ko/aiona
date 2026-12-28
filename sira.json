@@ -4,9 +4,21 @@
     "kind": "short",
     "title": "This New York Corner Has Kept a Secret Since 1968 #newyork #history",
     "description": "aciklamalar/s01-new-york-1968.txt",
-    "tags": ["grand central terminal", "whispering gallery", "new york", "new york history", "architecture", "guastavino", "hidden places", "short story", "time travel", "aiona"],
+    "tags": [
+      "grand central terminal",
+      "whispering gallery",
+      "new york",
+      "new york history",
+      "architecture",
+      "guastavino",
+      "hidden places",
+      "short story",
+      "time travel",
+      "aiona"
+    ],
     "video": "s01-new-york-1968.mp4",
     "cover": "s01-new-york-1968-kapak.jpg",
-    "approved": true
+    "approved": true,
+    "status": "uploading"
   }
 ]
