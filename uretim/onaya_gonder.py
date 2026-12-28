@@ -34,8 +34,10 @@ def yukle(etiket):
 
 
 def gonder(etiket):
-    """Kontrol raporunu taslağa yazar ve sıraya ekleme işini başlatır (onay.yml, yayınla aynı anda çalışmaz)."""
+    """Kontrol raporunu taslağa yazar ve sıraya ekleme işini başlatır (onay.yml, yayınla aynı anda çalışmaz). Denemede bunu birlestir.py yapar."""
     gh("release", "edit", etiket, "--draft", "--title", v["ad"], "--notes-file", str(b.cikti / "rapor.md"))
+    if os.environ["DENEME"] == "true":
+        return
     gh("workflow", "run", "onay.yml", "--ref", "main", "-f", f"bolum={sys.argv[2].strip('/')}", "-f", f"etiket={etiket}")
 
 

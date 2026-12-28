@@ -18,12 +18,17 @@ def save(items):
     QUEUE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def zamani_geldi(item, an=None):
+    """en_erken yazılmışsa video o andan önce yayınlanmaz."""
+    return not item.get("en_erken") or datetime.datetime.fromisoformat(item["en_erken"]) <= (an or datetime.datetime.now(datetime.timezone.utc))
+
+
 def next_item(items, kind):
     """Sıradaki ilk onaylı ve henüz yüklenmemiş video. 'uploading' kalan bir kayıt çift yüklemeyi önlemek için durdurur."""
     for i in items:
         if i["kind"] == kind and i.get("status") == "uploading":
             raise SystemExit(f"{i['id']} yarım kalmış. YouTube Studio'da var mı bak, sonra sira.json'da durumunu düzelt.")
-    return next((i for i in items if i["kind"] == kind and i.get("approved") is True and not i.get("video_id")), None)
+    return next((i for i in items if i["kind"] == kind and i.get("approved") is True and not i.get("video_id") and zamani_geldi(i)), None)
 
 
 def check(item):
