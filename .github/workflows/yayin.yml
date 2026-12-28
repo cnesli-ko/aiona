@@ -7,7 +7,7 @@ on:
     inputs:
       kind: {description: "Hangi sıradan?", type: choice, options: [short, long], default: short}
       dry_run: {description: "Sadece kontrol et, yükleme", type: boolean, default: true}
-concurrency: yayin
+concurrency: {group: yayin, queue: max}
 permissions: {contents: write}
 jobs:
   yayinla:

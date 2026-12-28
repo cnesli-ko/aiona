@@ -4,19 +4,22 @@ on:
   push:
     branches: [main]
     paths: ["kanallar/*/*/*/bolum.yml"]
+  pull_request:                 # deneme: videoyu yapar, onaya göndermez
+    paths: ["kanallar/*/*/*/bolum.yml"]
   workflow_dispatch:
     inputs:
       bolum: {description: "Bölüm klasörü, örnek: kanallar/aiona/rehber/paris", required: true}
 permissions: {contents: read}
 jobs:
   sec:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     outputs: {bolumler: "${{ steps.s.outputs.bolumler }}"}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
       - id: s
-        env: {SECILEN: "${{ inputs.bolum }}", ONCE: "${{ github.event.before }}"}
+        env: {SECILEN: "${{ inputs.bolum }}", ONCE: "${{ github.event.pull_request.base.sha || github.event.before }}"}
         run: python3 uretim/sec.py >> "$GITHUB_OUTPUT"
   uret:
     needs: sec
@@ -34,12 +37,17 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements.txt}
       - run: pip install -r uretim/requirements.txt
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth musescore-general-soundfont fonts-inter
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth musescore-general-soundfont
+      - run: playwright install --with-deps chromium-headless-shell
       - uses: actions/cache@v4
         with: {path: modeller, key: "modeller-${{ hashFiles('uretim/modeller.sh') }}"}
       - run: bash uretim/modeller.sh
       - name: Videoyu yap
         run: python uretim/uret.py "$BOLUM"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with: {name: "deneme-${{ strategy.job-index }}", path: "out/*/r*.*", retention-days: 3}
       - name: Onaya gönder
+        if: github.event_name != 'pull_request'
         env: {GH_TOKEN: "${{ github.token }}"}
         run: python uretim/onaya_gonder.py "$BOLUM"

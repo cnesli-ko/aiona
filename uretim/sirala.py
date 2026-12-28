@@ -3,6 +3,8 @@ import json, os, pathlib, re, subprocess
 
 import yaml
 
+from yayin_kontrol import kontrol
+
 KOK = pathlib.Path(__file__).resolve().parent.parent
 V = KOK / "videolar"
 SINIR = 95 * 1024 * 1024
@@ -24,12 +26,15 @@ kunye = json.loads(re.search(r"<!-- uretim (\{.*?\}) -->", os.environ["METIN"]).
 if not re.fullmatch(r"kanallar/[\w-]+/[\w-]+/[\w-]+", kunye["bolum"]) or not re.fullmatch(r"onay-[\w-]+", kunye["etiket"]):
     raise SystemExit("Künye bozuk.")
 b = yaml.safe_load((KOK / kunye["bolum"] / "bolum.yml").read_text(encoding="utf-8"))
+kontrol(b)
 sira = json.loads((V / "sira.json").read_text(encoding="utf-8"))
 if any(i["id"] == b["id"] for i in sira):
     gh("issue", "comment", konu, "--body", "Bu bölüm zaten yayın sırasında, bir şey değiştirmedim.")
     raise SystemExit
 video, kapak, metin = f"{b['id']}.mp4", f"{b['id']}-kapak.jpg", f"aciklamalar/{b['id']}.txt"
-gh("release", "download", kunye["etiket"], "--dir", str(V))
+gh("release", "download", kunye["etiket"], "--dir", str(V), "--pattern", video, "--pattern", kapak)
+if not (V / video).is_file() or not (V / kapak).is_file():
+    raise SystemExit("Video ya da kapak dosyası eksik, sıraya eklenmedi.")
 if (V / video).stat().st_size > SINIR:
     subprocess.run(["split", "-b", str(SINIR), "-d", video, video + ".part"], check=True, cwd=V)
     (V / video).unlink()

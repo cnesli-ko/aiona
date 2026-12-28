@@ -2,6 +2,7 @@
 import json, os, subprocess, sys
 
 from ortak import Bolum
+from yayin_kontrol import kontrol
 
 b = Bolum(sys.argv[1])
 depo, kosu = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_NUMBER"]
@@ -13,7 +14,8 @@ def gh(*a):
 
 
 v = b.veri
-gh("release", "create", etiket, str(b.cikti / f"{b.id}.mp4"), str(b.cikti / f"{b.id}-kapak.jpg"), "--repo", depo, "--prerelease",
+kontrol(v)
+gh("release", "create", etiket, str(b.cikti / f"{b.id}.mp4"), str(b.cikti / f"{b.id}-kapak.jpg"), str(b.cikti / f"{b.id}-kareler.jpg"), "--repo", depo, "--prerelease",
    "--target", os.environ["GITHUB_SHA"], "--title", f"Onay bekliyor: {v['ad']}", "--notes", "Henüz yayınlanmadı, onay bekliyor.")
 kunye = json.dumps(dict(bolum=str(sys.argv[1]).strip("/"), etiket=etiket))
 rapor = (b.cikti / "rapor.md").read_text(encoding="utf-8")
@@ -21,7 +23,7 @@ govde = f"""@{depo.split('/')[0]}, **{v['ad']}** hazır.
 
 ▶️ [Videoyu indir ve izle](https://github.com/{depo}/releases/download/{etiket}/{b.id}.mp4)
 
-![Kapak](https://github.com/{depo}/releases/download/{etiket}/{b.id}-kapak.jpg)
+![Videodan kareler](https://github.com/{depo}/releases/download/{etiket}/{b.id}-kareler.jpg)
 
 **Başlık:** {v['baslik']}
 
