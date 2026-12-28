@@ -102,5 +102,24 @@
     "video": "s04-tokyo-1923.mp4",
     "cover": "s04-tokyo-1923-kapak.jpg",
     "approved": false
+  },
+  {
+    "id": "s05-istanbul-1545",
+    "kind": "short",
+    "title": "Istanbul Families Had a Lake Under the Kitchen #istanbul #history",
+    "description": "aciklamalar/s05-istanbul-1545.txt",
+    "tags": [
+      "istanbul",
+      "basilica cistern",
+      "yerebatan",
+      "medusa",
+      "history",
+      "turkey",
+      "travel",
+      "story"
+    ],
+    "video": "s05-istanbul-1545.mp4",
+    "cover": "s05-istanbul-1545-kapak.jpg",
+    "approved": false
   }
 ]
