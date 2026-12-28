@@ -2,7 +2,7 @@
 Kullanım: taslak <bölüm> | klasor <bölüm> | yukle <bölüm> <etiket> | konu <bölüm> <etiket>"""
 import json, os, subprocess, sys
 
-from ortak import Bolum
+from ortak import KOK, Bolum
 from yayin_kontrol import kontrol
 
 is_, b = sys.argv[1], Bolum(sys.argv[2])
@@ -27,7 +27,7 @@ def taslak():
 
 
 def yukle(etiket):
-    gh("release", "upload", etiket, *(str(b.cikti / f"{b.id}{ek}") for ek in (".mp4", "-kapak.jpg", "-kareler.jpg")), "--clobber")
+    subprocess.run(["bash", str(KOK / "uretim/tasi.sh"), "koy", etiket, *(str(b.cikti / f"{b.id}{ek}") for ek in (".mp4", "-kapak.jpg", "-kareler.jpg"))], check=True, cwd=KOK)
     for ad in json.loads(gh("release", "view", etiket, "--json", "assets"))["assets"]:
         if ad["name"].startswith(("parca-", "uc-", "ses.")):
             gh("release", "delete-asset", etiket, ad["name"], "--yes")

@@ -34,7 +34,7 @@ jobs:
       - run: python uretim/film.py uc "$BOLUM" "$SIRA"
       - run: |
           tar cf "uc-$SIRA.tar" -C "$(python uretim/onaya_gonder.py klasor "$BOLUM")" uc
-          gh release upload "$ETIKET" "uc-$SIRA.tar" --clobber
+          bash uretim/tasi.sh koy "$ETIKET" "uc-$SIRA.tar"
   ses:
     needs: hazirla
     runs-on: ubuntu-24.04
@@ -50,7 +50,7 @@ jobs:
         with: {path: modeller, key: "modeller-${{ hashFiles('uretim/modeller.sh') }}"}
       - run: bash uretim/modeller.sh
       - run: python uretim/film.py ses "$BOLUM"
-      - run: gh release upload "$ETIKET" "$(python uretim/onaya_gonder.py klasor "$BOLUM")/ses.tar" --clobber
+      - run: bash uretim/tasi.sh koy "$ETIKET" "$(python uretim/onaya_gonder.py klasor "$BOLUM")/ses.tar"
   parca:
     needs: [hazirla, uc, ses]
     if: ${{ !cancelled() && needs.ses.result == 'success' && needs.uc.result != 'failure' }}
@@ -70,10 +70,10 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: |
           klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
-          gh release download "$ETIKET" --pattern "ses.tar" --pattern "uc-*.tar" --dir "$klasor"
+          bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar" "uc-*.tar"
           for t in "$klasor"/*.tar; do tar xf "$t" -C "$klasor"; done
       - run: python uretim/film.py parca "$BOLUM" "$SIRA"
-      - run: gh release upload "$ETIKET" out/*/parca-*.mp4 --clobber
+      - run: bash uretim/tasi.sh koy "$ETIKET" out/*/parca-*.mp4
   birlestir:
     needs: [hazirla, parca]
     if: ${{ !cancelled() && needs.parca.result == 'success' }}
@@ -88,7 +88,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: |
           klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
-          gh release download "$ETIKET" --pattern "ses.tar" --pattern "parca-*.mp4" --dir "$klasor"
+          bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar" "parca-*.mp4"
           tar xf "$klasor/ses.tar" -C "$klasor"
       - run: python uretim/film.py birlestir "$BOLUM"
       - run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"

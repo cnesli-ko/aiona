@@ -9,7 +9,7 @@ film: film.py
 kapak: kapak.png
 sure_dosya: tl2.json:END
 parca: 3
-crf: 18
+crf: 19
 kuyrukta: true        # sıraya elle eklendi, ana dalda kendiliğinden yeniden üretilmez
 uc_boyut:
   - uc/plates.py far
