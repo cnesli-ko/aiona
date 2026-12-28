@@ -1,4 +1,4 @@
-# 14 dakikalık uyku videosu. Resmi film.py çizer: frame(t) t saniyesindeki kareyi verir.
+# 14 dakikalık uyku videosu, uzun videolar için örnek. Resmi film.py çizer: frame(t) t saniyesindeki kareyi verir.
 # GitHub filmi "parca" kadar işe böler, hepsi aynı anda çalışır. Metin değil müzik değişirse resim yine de baştan yapılır.
 id: l01-venice
 ad: Venedik'te bir gece (uyku videosu)

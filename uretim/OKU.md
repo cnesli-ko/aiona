@@ -29,3 +29,5 @@ Süre `sure` ile yazılır ya da sesin ürettiği dosyadan okunur (`sure_dosya: 
 4. Değişiklik isteği aç. GitHub deneme videosunu yapar ama onaya göndermez. Sahip birleştirince asıl video üretilir.
 
 Kurulum: `pip install -r uretim/requirements.txt`, `playwright install chromium-headless-shell`, `apt install ffmpeg fluidsynth musescore-general-soundfont`, `bash uretim/modeller.sh`.
+
+Dosyalar arası aktarımlar `tasi.sh` ile yapılır, takılırsa yeniden denenir. Ana dalda üretim yine de yarıda kalırsa sahibe "Video üretimi yarıda kaldı" konusu açılır.

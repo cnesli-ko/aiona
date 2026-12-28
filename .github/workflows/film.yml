@@ -33,8 +33,8 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
       - run: python uretim/film.py uc "$BOLUM" "$SIRA"
       - run: |
-          tar cf "uc-$SIRA.tar" -C "$(python uretim/onaya_gonder.py klasor "$BOLUM")" uc
-          bash uretim/tasi.sh koy "$ETIKET" "uc-$SIRA.tar"
+          tar cf - -C "$(python uretim/onaya_gonder.py klasor "$BOLUM")" uc | split -b 30M -d - "uc-$SIRA.tar."
+          bash uretim/tasi.sh koy "$ETIKET" uc-$SIRA.tar.*
   ses:
     needs: hazirla
     runs-on: ubuntu-24.04
@@ -59,7 +59,7 @@ jobs:
       matrix: {sira: "${{ fromJSON(needs.hazirla.outputs.siralar) }}"}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", SIRA: "${{ matrix.sira }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", SIRA: "${{ matrix.sira }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}", UCLAR: "${{ needs.hazirla.outputs.uclar }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,8 +70,12 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: |
           klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
-          bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar" "uc-*.tar"
-          for t in "$klasor"/*.tar; do tar xf "$t" -C "$klasor"; done
+          bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar"
+          tar xf "$klasor/ses.tar" -C "$klasor"
+          for n in $(tr -d '[],' <<< "${UCLAR//,/ }"); do
+            bash uretim/tasi.sh al "$ETIKET" "$klasor" "uc-$n.tar.*"
+            cat "$klasor/uc-$n.tar."* | tar xf - -C "$klasor"
+          done
       - run: python uretim/film.py parca "$BOLUM" "$SIRA"
       - run: bash uretim/tasi.sh koy "$ETIKET" out/*/parca-*.mp4
   birlestir:

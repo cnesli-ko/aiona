@@ -1,4 +1,4 @@
-# Paris gezi rehberi. Bu dosya ana dala girince GitHub videoyu kendisi üretir.
+# Paris gezi rehberi, yeni rehberler için örnek. Bu dosya ana dala girince GitHub videoyu kendisi üretir.
 # Anlatımda | altyazının bölündüğü yerdir. "soyle" yalnızca okunuş farklıysa yazılır.
 # Zaman yazımı: "satir1+0.15" 1. satırın bitişinden 0.15 sn sonra, "metin: where the metro-0.1" o altyazıdan 0.1 sn önce.
 id: r01-paris-eyfel

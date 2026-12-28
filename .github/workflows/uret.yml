@@ -65,3 +65,11 @@ jobs:
       matrix: {bolum: "${{ fromJSON(needs.sec.outputs.filmler) }}"}
     uses: ./.github/workflows/film.yml
     with: {bolum: "${{ matrix.bolum }}", deneme: "${{ github.event_name == 'pull_request' }}"}
+  haber:                          # bir şey ters giderse sahip e-postaya bakmadan görsün
+    needs: [sec, rehber, film]
+    if: ${{ failure() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Video üretimi yarıda kaldı" --body "@$GITHUB_REPOSITORY_OWNER, bir video tamamlanamadı, hiçbir şey yayınlanmadı. [Bu sayfada]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) sağ üstteki **Re-run failed jobs** düğmesi yarım kalan işi yeniden dener. Yine olmazsa bu bağlantıyı Claude'a gönder."
