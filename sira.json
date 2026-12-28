@@ -44,7 +44,10 @@
     "video": "s02-paris-1909.mp4",
     "cover": "s02-paris-1909-kapak.jpg",
     "approved": true,
-    "status": "uploading"
+    "status": "published",
+    "video_id": "7jHFXsg-w8M",
+    "published_at": "2026-12-28T12:13:19+00:00",
+    "privacy": "public"
   },
   {
     "id": "r01-paris-eyfel",
