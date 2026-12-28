@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{ad}}</title><base href="{{BOLUM}}/"><style>
+@font-face{font-family:A;src:url({{KANAL}}/yazi/anton-latin.ttf);unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:A;src:url({{KANAL}}/yazi/anton-latin-ext.ttf);unicode-range:U+0100-02FF}
+@font-face{font-family:I;font-weight:500;src:url({{KANAL}}/yazi/Inter-Medium.otf)}@font-face{font-family:I;font-weight:600;src:url({{KANAL}}/yazi/Inter-SemiBold.otf)}@font-face{font-family:I;font-weight:700;src:url({{KANAL}}/yazi/Inter-Bold.otf)}
+:root{--paper:{{zemin}};--ink:{{krem}};--red:{{kirmizi}};--brass:{{pirinc}};--cream:{{krem}}}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:I;color:var(--ink)}
+.pg,.pg svg.o{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}.pg{background:var(--paper);display:none}
+.plate{position:absolute;left:0;top:0;width:1080px;height:1240px;overflow:hidden}.plate img,.full img{position:absolute;left:0;top:0;transform-origin:0 0}
+.full{position:absolute;inset:0;overflow:hidden}
+.big{position:absolute;font-family:A;line-height:1;white-space:nowrap}
+#head{position:absolute;left:72px;right:72px;top:128px;display:flex;justify-content:space-between;font:600 27px I;letter-spacing:.16em;padding-bottom:20px;border-bottom:2px solid currentColor}
+#sub{position:absolute;left:0;width:1080px;top:1290px;text-align:center}#en{font:700 60px/76px I;letter-spacing:-.01em}#tr{font:600 43px/60px I;margin-top:6px}
+.foot{position:absolute;left:72px;right:72px;top:1486px;display:flex;justify-content:space-between;font:500 26px/38px I;border-top:2px solid rgba(243,228,196,.45);padding-top:18px}
+text{font-family:I;font-weight:600}
+.plate:after{content:'';position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(rgba(20,13,9,0),#140D09)}#dust{position:absolute;inset:0;z-index:4}#s3{filter:drop-shadow(0 0 7px rgba(240,160,70,.6))}
+.card{position:absolute;left:72px;right:72px}
+</style></head><body>
+{{SAYFALAR}}
+<div id="cov" style="position:absolute;left:0;right:0;top:1250px;height:670px;background:var(--paper);z-index:3;text-align:center;display:none"><div style="font:400 196px/1 A;letter-spacing:.005em;margin-top:6px;white-space:nowrap">{{kapak_ust}}</div><div style="font:400 62px/1 A;letter-spacing:.115em;color:var(--brass);margin-top:34px">{{kapak_alt}}</div></div>
+<canvas id="dust" width="1080" height="1920"></canvas><div id="head"><span>{{serit_sol}}</span><span>{{serit_sag}}</span></div>
+<div id="sub"><div id="en"></div><div id="tr"></div></div>
+<script>window.TL={{TL}}</script><script src="{{MOTOR}}/motor.js"></script><script src="sahneler.js"></script><script src="{{MOTOR}}/oynat.js"></script></body></html>

@@ -1,0 +1,21 @@
+# AIONA kanalının değişmeyen ayarları: ses, renk, yazı, figür, müzik.
+# İkinci kanal için kanallar/ altına yeni bir klasör açılır, üretim kodu değişmez.
+ad: AIONA
+renk: {zemin: "#140D09", krem: "#F3E4C4", kirmizi: "#E5502E", pirinc: "#F0BE78"}
+ses:
+  karisim: {af_heart: 1.0}
+  hiz: 0.94
+  okunus:
+    the: "ð ə"
+    a: "ɐ"
+    to: "t ə"
+    and: "æ n d"
+    for: "f ɔ ɹ"
+    into: "ˌ ɪ n t ə"
+    this: "ð ɪ s"
+    "it's": "ɪ t s"
+    of: "ʌ v"
+    aiona: "I ˈ O n ə"
+muzik:
+  soru: F#5 C#6 B5 A5 E6     # Aiona ezgisi, soru
+  cevap: F#5 C#6 B5 A5 D6    # Aiona ezgisi, cevap

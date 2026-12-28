@@ -1,0 +1,32 @@
+name: Onaylanan videoyu sıraya koy
+# Yalnızca depo sahibinin kendi yazdığı "onay" yorumu geçerlidir, bir uygulamanın onun adına yazdığı geçmez. Videoyu yayın sırasına ekler, yüklemeyi yayin.yml yapar.
+on:
+  issue_comment: {types: [created]}
+permissions: {contents: write, issues: write}
+jobs:
+  sirala:
+    if: >-
+      !github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.performed_via_github_app == null &&
+      github.event.issue.user.login == 'github-actions[bot]' && startsWith(github.event.issue.title, 'Onayını bekliyor:')
+    concurrency: {group: yayin, queue: max}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: videolar, path: videolar}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml==6.0.3
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          YORUM: ${{ github.event.comment.body }}
+          METIN: ${{ github.event.issue.body }}
+          KONU: ${{ github.event.issue.number }}
+        run: |
+          git config --global user.name "aion-bot"; git config --global user.email "aion-bot@users.noreply.github.com"
+          python uretim/sirala.py
+      - if: failure()
+        env: {GH_TOKEN: "${{ github.token }}", KONU: "${{ github.event.issue.number }}"}
+        run: gh issue comment "$KONU" --repo "$GITHUB_REPOSITORY" --body "Bir aksilik oldu, video sıraya eklenemedi. Birkaç dakika sonra aynı yorumu yeniden yazabilirsin."

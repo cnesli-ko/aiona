@@ -1,0 +1,29 @@
+# 14 dakikalık uyku videosu, uzun videolar için örnek. Resmi film.py çizer: frame(t) t saniyesindeki kareyi verir.
+# GitHub filmi "parca" kadar işe böler, hepsi aynı anda çalışır. Metin değil müzik değişirse resim yine de baştan yapılır.
+id: l01-venice
+ad: Venedik'te bir gece (uyku videosu)
+yayin: long
+baslik: "Venice at Night | 432 Hz Sleep Music & Canal Sounds #sleepmusic #venice"
+etiketler: [venice, sleep music, 432 hz, grand canal, rain sounds, italian music, relaxing music, venice at night, history, aiona]
+film: film.py
+kapak: oda/kapak.png
+sure: 840
+parca: 14
+crf: 19
+ses:
+  komutlar: [ses/music.py, ses/ambience.py, ses/mix.py]
+  dosya: mix.wav
+aciklama: |
+  Aiona's key opens a window above the Grand Canal in Venice, on a moonlit night in the 1890s. Dusk turns to night, rain comes and goes over the water, the lamps in the palace go out one by one, and the first light returns. Fourteen quiet minutes with original Italian-style music tuned to 432 Hz, for sleeping, reading or resting.
+
+  What you are looking at: the Grand Canal is about 3.8 km long, and more than 170 buildings stand along it, most of them from the 13th to the 18th century. The palace with the pointed windows on the left is Palazzo Cavalli-Franchetti, from the 15th century. The domes in the distance are Santa Maria della Salute, begun in 1631 by Baldassarre Longhena. Every year on November 21 Venetians still go there to give thanks for the end of the plague.
+
+  How to find this view: stand on the Accademia Bridge and look toward the Salute.
+
+  The view is a real photograph from the 1890s, brought to life. The room, the window and Aiona are our own 3D work, and the boats that pass through the night are drawn by us. The facts written on the wall are true.
+
+  Where should the key open next? Write a place in the comments.
+  Subscribe to travel with Aiona, with tips and festivals from every place she visits.
+
+  Photograph: Photochrom Print Collection, Library of Congress (no known restrictions). It was graded and animated, and the passing boats, the lanterns and the rain are our own animation.
+  Music: original score, tuned to A = 432 Hz.

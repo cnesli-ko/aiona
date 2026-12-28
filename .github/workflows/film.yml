@@ -1,0 +1,100 @@
+name: Film üret
+# Kendi çizim programı olan bölümler. Filmi parçalara böler, parçalar aynı anda ayrı bilgisayarlarda çizilir.
+on:
+  workflow_call:
+    inputs:
+      bolum: {type: string, required: true}
+      deneme: {type: boolean, required: true}
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    outputs: {etiket: "${{ steps.h.outputs.etiket }}", siralar: "${{ steps.h.outputs.siralar }}", uclar: "${{ steps.h.outputs.uclar }}"}
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", DENEME: "${{ inputs.deneme }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml==6.0.3
+      - id: h
+        run: python uretim/onaya_gonder.py taslak "$BOLUM" >> "$GITHUB_OUTPUT"
+  uc:                             # Blender görüntüleri (yalnızca uc_boyut listesi olan bölümlerde)
+    needs: hazirla
+    if: needs.hazirla.outputs.uclar != '[]'
+    strategy:
+      matrix: {sira: "${{ fromJSON(needs.hazirla.outputs.uclar) }}"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", SIRA: "${{ matrix.sira }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r uretim/requirements-3d.txt pyyaml==6.0.3
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
+      - run: python uretim/film.py uc "$BOLUM" "$SIRA"
+      - run: |
+          tar cf - -C "$(python uretim/onaya_gonder.py klasor "$BOLUM")" uc | split -b 30M -d - "uc-$SIRA.tar."
+          bash uretim/tasi.sh koy "$ETIKET" uc-$SIRA.tar.*
+  ses:
+    needs: hazirla
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
+      - run: pip install -r uretim/requirements-film.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth musescore-general-soundfont
+      - uses: actions/cache@v4
+        with: {path: modeller, key: "modeller-${{ hashFiles('uretim/modeller.sh') }}"}
+      - run: bash uretim/modeller.sh
+      - run: python uretim/film.py ses "$BOLUM"
+      - run: bash uretim/tasi.sh koy "$ETIKET" "$(python uretim/onaya_gonder.py klasor "$BOLUM")/ses.tar"
+  parca:
+    needs: [hazirla, uc, ses]
+    if: ${{ !cancelled() && needs.ses.result == 'success' && needs.uc.result != 'failure' }}
+    strategy:
+      max-parallel: 18
+      matrix: {sira: "${{ fromJSON(needs.hazirla.outputs.siralar) }}"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", SIRA: "${{ matrix.sira }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}", UCLAR: "${{ needs.hazirla.outputs.uclar }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
+      - run: pip install -r uretim/requirements-film.txt
+      - if: needs.hazirla.outputs.uclar != '[]'     # karakterlerin hareketi Blender'ın matematiğini kullanır
+        run: pip install -r uretim/requirements-3d.txt && sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: |
+          klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
+          bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar"
+          tar xf "$klasor/ses.tar" -C "$klasor"
+          for n in $(tr -d '[],' <<< "${UCLAR//,/ }"); do
+            bash uretim/tasi.sh al "$ETIKET" "$klasor" "uc-$n.tar.*"
+            cat "$klasor/uc-$n.tar."* | tar xf - -C "$klasor"
+          done
+      - run: python uretim/film.py parca "$BOLUM" "$SIRA"
+      - run: bash uretim/tasi.sh koy "$ETIKET" out/*/parca-*.mp4
+  birlestir:
+    needs: [hazirla, parca]
+    if: ${{ !cancelled() && needs.parca.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: {GH_TOKEN: "${{ github.token }}", BOLUM: "${{ inputs.bolum }}", ETIKET: "${{ needs.hazirla.outputs.etiket }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements-film.txt}
+      - run: pip install -r uretim/requirements-film.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: |
+          klasor=$(python uretim/onaya_gonder.py klasor "$BOLUM")
+          bash uretim/tasi.sh al "$ETIKET" "$klasor" "ses.tar" "parca-*.mp4"
+          tar xf "$klasor/ses.tar" -C "$klasor"
+      - run: python uretim/film.py birlestir "$BOLUM"
+      - run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
+      - if: ${{ !inputs.deneme }}
+        run: python uretim/onaya_gonder.py konu "$BOLUM" "$ETIKET"

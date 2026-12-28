@@ -1,0 +1,97 @@
+# Paris gezi rehberi, yeni rehberler için örnek. Bu dosya ana dala girince GitHub videoyu kendisi üretir.
+# Anlatımda | altyazının bölündüğü yerdir. "soyle" yalnızca okunuş farklıysa yazılır.
+# Zaman yazımı: "satir1+0.15" 1. satırın bitişinden 0.15 sn sonra, "metin: where the metro-0.1" o altyazıdan 0.1 sn önce.
+id: r01-paris-eyfel
+ad: Paris gezi rehberi
+baslik: "Paris Travel Guide: The Eiffel Tower Detail Many People Miss #paris #travel"
+etiketler: [paris, eiffel tower, travel guide, paris travel, champ de mars, bir hakeim, architecture, hidden details, aiona]
+serit: ["AIONA'S GUIDE", "PARIS, FRANCE"]
+kapak: ["TRAVEL GUIDE", "THE EIFFEL TOWER"]
+
+anlatim:
+  - en: "My Paris story happened right here, | under the Eiffel Tower, | and this is how I would visit it."
+    tr: "Paris hikâyem tam burada geçti, | Eyfel Kulesi'nin altında. | Ben olsam orayı şöyle gezerdim."
+  - en: "Come to the Champ de Mars | early in the morning, | and walk straight down the middle | until the arch fills the sky."
+    tr: "Champ de Mars'a | sabah erkenden gel, | ve tam ortasından dümdüz yürü, | kemer gökyüzünü doldurana kadar."
+    ara: 0.25
+  - en: "It looks as if that arch | is holding up the tower, | but it's mostly there for beauty, | and the four legs do the heavy work."
+    tr: "O kemer kuleyi | taşıyormuş gibi görünür, | ama daha çok güzellik için orada, | asıl yükü dört ayak taşır."
+  - en: "Then look just above it, | because many people miss this: | seventy-two names in gold, | of scientists and engineers, | all the way around."
+    tr: "Sonra hemen üstüne bak, | çünkü çoğu kişi bunu kaçırır: | altın harflerle yetmiş iki isim, | bilim insanları ve mühendisler, | kulenin dört yanında."
+    soyle: "Then look just above it, because many people miss this: seventy two names in gold, of scientists and engineers, all the way around."
+  - en: "And before you leave, | follow the river for ten minutes | to the Bir-Hakeim bridge, | where the metro runs above your head, | and the columns frame the tower."
+    tr: "Ayrılmadan önce | nehir boyunca on dakika yürü, | Bir-Hakeim Köprüsü'ne kadar. | Orada metro başının üstünden geçer, | sütunlar kuleyi çerçeveler."
+    soyle: "And before you leave, follow the river for ten minutes to the Bir Hakeim bridge, where the metro runs above your head, and the columns frame the tower."
+  - en: "Save this one for your trip, | and follow me to the next city."
+    tr: "Gezin için bunu kaydet, | sonraki şehir için beni takip et."
+son_kart: 3.5      # özet kartın sözden sonra ekranda kaldığı saniye
+
+okunus:
+  champ: "ʃ ˈ ɑ m"
+  de: "d ə"
+  mars: "m ˈ ɑ ɹ s"
+  eiffel: "ˈ I f ə l"
+  engineers: "ˌ ɛ n ʤ ə n ˈ ɪ ɹ z"
+  names: "n ˈ A m z"
+  scientists: "s ˈ I ə n t ɪ s t s"
+  minutes: "m ˈ ɪ n ə t s"
+  legs: "l ˈ ɛ ɡ z"
+  looks: "l ˈ ʊ k s"
+  fills: "f ˈ ɪ l z"
+  runs: "ɹ ˈ ʌ n z"
+  columns: "k ˈ ɑ l ə m z"
+  bir: "b ˈ ɪ ɹ"
+  hakeim: "h ɑ k ˈ ɛ m"
+
+# 2. sayfadan başlayarak her sayfanın geldiği an (sayfaların kendisi sahneler.js içinde)
+sayfalar: ["satir1+0.15", "satir2+0.12", "satir3+0.15", "satir4+0.15", "metin: where the metro-0.1", "metin: and the columns-0.1", "satir5+0.12"]
+
+muzik: {olcu: 1.62, ton: 0, ezgi_calgisi: 21, tohum: 75007}   # 21 akordeon; her şehir kendi çalgısını alır
+
+sesler:
+  - {tur: ortam, bas: "0", son: "satir3+0.13", ses: 0.020, alt: 250, ust: 1800}             # park havası
+  - {tur: ortam, bas: "satir3+0.13", son: "satir4+0.13", ses: 0.022, alt: 150, ust: 900}    # demirlerin arasında rüzgâr
+  - {tur: ortam, bas: "satir4+0.13", son: "satir5+0.13", ses: 0.040, alt: 300, ust: 2600, dalga: 0.45}   # nehir
+  - {tur: kus, an: "0.15", hz: 3900, yon: -0.6}
+  - {tur: kus, an: "2.9", hz: 3300, yon: 0.5}
+  - {tur: kus, an: "5.3", hz: 4200, yon: 0.2}
+  - {tur: kus, an: "7.6", hz: 3600, yon: -0.5}
+  - {tur: kus, an: "9.6", hz: 4000, yon: 0.6}
+  - {tur: kus, an: "11.4", hz: 3400, yon: -0.3}
+  - {tur: kus, an: "metin: and the columns+0.3", hz: 3800, yon: 0.4}
+  - {tur: adim, an: "metin: and walk+0.15", sayi: 5}
+  - {tur: kalem, an: "satir2+0.48", sure: 0.9}
+  - {tur: kalem, an: "satir2+1.48", sure: 0.7}
+  - {tur: kalem, an: "metin: but it's", sure: 0.6}
+  - {tur: kalem, an: "metin: and the four", sure: 0.6}
+  - {tur: kalem, an: "metin: follow the river+0.1", sure: 1.2}
+  - {tur: metro, bas: "metin: where the metro-0.1", son: "metin: and the columns-0.1"}
+
+ozet:
+  ad: PARIS
+  yer: EIFFEL TOWER
+  yer_x: 572
+  alt_en: in four notes
+  alt_tr: dört notta
+  satirlar:
+    - [STAND, CHAMP DE MARS, "on the center line, facing the arch", "NEREDE: tam ortada, kemere karşı"]
+    - [WHEN, EARLY MORNING, "when the lawns are quiet", "NE ZAMAN: sabah erken, sakinken"]
+    - [LOOK, 72 GOLD NAMES, "just above the arch, on all four sides", "NEYE: kemerin üstünde, dört yüzde"]
+    - [NEXT, BIR-HAKEIM BRIDGE, "10 minutes on foot, along the river", "SONRA: nehir boyunca 10 dakika"]
+
+aciklama: |
+  A short travel guide to the Eiffel Tower in Paris, with one detail to look for and one place to walk to next.
+
+  Where to stand: on the center line of the Champ de Mars, the long lawn on the southeast side of the tower, facing the arch.
+  When to go: early in the morning, when the lawns are quiet.
+  What to look for: just above the arch, under the first floor, are the names of 72 scientists and engineers in gold letters, 18 on each side. The big arch below them is mostly decorative. The four legs carry the tower, which stands 330 meters tall.
+  Where next: the Pont de Bir-Hakeim, about 900 meters away, a ten minute walk along the Seine. Metro line 6 crosses on the upper level, and from below, the steel columns frame the tower.
+
+  This guide follows Aiona's Paris story, which happens under the same arch. Aiona is fiction, the places and facts are real. The narration is a synthetic voice.
+
+  Which city should Aiona visit next? Write it in the comments.
+  Save this for your trip, and subscribe to travel with Aiona.
+
+  Photographs: Dev Gandhi, Piotrek Wilk, Ayşenur Şahin, Masood Aslami and Eugenia Remark on Pexels, graded for this video.
+  Map data: © OpenStreetMap contributors (ODbL), Overture Maps Foundation.
+  Music: original score.

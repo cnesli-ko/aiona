@@ -1,0 +1,6 @@
+Tarih: toureiffel.paris "Why was the Eiffel Tower kept?", frenchmoments.eu "How the Eiffel Tower was saved"
+Fotoğraflar (Library of Congress, bilinen kısıtlama yok): 2001698579 (Photochrom, 1890'lar), 2016820889 (National Photo Company, 1909-1919), 2014697674 (Bain, yaklaşık 1914)
+Yazı tipleri: Anton, Inter, Caveat (OFL), Homemade Apple (Apache 2.0)
+Müzik ve sesler: özgün; ses bankası MuseScore General (MIT)
+Seslendirme: Kokoro (Apache 2.0)
+- Siluetlerin beden verisi: MakeHuman (CC0), kit/karakter/makehuman

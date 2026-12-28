@@ -1,0 +1,75 @@
+name: Video üret
+# Metni onaylanıp ana dala giren her bölümü kendisi üretir. Claude ya da ücretli bir servis kullanmaz.
+on:
+  push:
+    branches: [main]
+    paths: ["kanallar/*/*/*/bolum.yml"]
+  pull_request:                 # deneme: videoyu yapar, onaya göndermez
+    paths: ["kanallar/*/*/*/bolum.yml"]
+  workflow_dispatch:
+    inputs:
+      bolum: {description: "Bölüm klasörü, örnek: kanallar/aiona/rehber/paris", required: true}
+permissions: {contents: write, issues: write}
+jobs:
+  sec:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs: {rehberler: "${{ steps.s.outputs.rehberler }}", filmler: "${{ steps.s.outputs.filmler }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml==6.0.3
+      - id: s
+        env: {SECILEN: "${{ inputs.bolum }}", ONCE: "${{ github.event.before || github.event.pull_request.base.sha }}", DENEME: "${{ github.event_name == 'pull_request' }}"}
+        run: python uretim/sec.py >> "$GITHUB_OUTPUT"
+  rehber:
+    needs: sec
+    if: needs.sec.outputs.rehberler != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {bolum: "${{ fromJSON(needs.sec.outputs.rehberler) }}"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {BOLUM: "${{ matrix.bolum }}", GH_TOKEN: "${{ github.token }}", DENEME: "${{ github.event_name == 'pull_request' }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: uretim/requirements.txt}
+      - run: pip install -r uretim/requirements.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluidsynth musescore-general-soundfont
+      - run: playwright install --with-deps chromium-headless-shell
+      - uses: actions/cache@v4
+        with: {path: modeller, key: "modeller-${{ hashFiles('uretim/modeller.sh') }}"}
+      - run: bash uretim/modeller.sh
+      - name: Videoyu yap
+        run: python uretim/uret.py "$BOLUM"
+      - name: Taslak olarak sakla
+        id: t
+        run: |
+          python uretim/onaya_gonder.py taslak "$BOLUM" >> "$GITHUB_OUTPUT"
+      - env: {ETIKET: "${{ steps.t.outputs.etiket }}"}
+        run: python uretim/onaya_gonder.py yukle "$BOLUM" "$ETIKET"
+      - name: Onaya gönder
+        if: github.event_name != 'pull_request'
+        env: {ETIKET: "${{ steps.t.outputs.etiket }}"}
+        run: python uretim/onaya_gonder.py konu "$BOLUM" "$ETIKET"
+  film:
+    needs: sec
+    if: needs.sec.outputs.filmler != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: {bolum: "${{ fromJSON(needs.sec.outputs.filmler) }}"}
+    uses: ./.github/workflows/film.yml
+    with: {bolum: "${{ matrix.bolum }}", deneme: "${{ github.event_name == 'pull_request' }}"}
+  haber:                          # bir şey ters giderse sahip e-postaya bakmadan görsün
+    needs: [sec, rehber, film]
+    if: ${{ failure() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Video üretimi yarıda kaldı" --body "@$GITHUB_REPOSITORY_OWNER, bir video tamamlanamadı, hiçbir şey yayınlanmadı. [Bu sayfada]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) sağ üstteki **Re-run failed jobs** düğmesi yarım kalan işi yeniden dener. Yine olmazsa bu bağlantıyı Claude'a gönder."
