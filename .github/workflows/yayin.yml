@@ -1,7 +1,7 @@
 name: AIONA yayın sırası
 on:
   schedule:
-    - cron: "17 22 * * *"       # Short: her gün İstanbul saatiyle 22:17 (New York: kışın 14:17, yazın 15:17)
+    - cron: "7 21 * * *"        # Short: her gün İstanbul saatiyle 21:07 (New York: kışın 13:07, yazın 14:07). GitHub geç başlatabildiği için 23:00'ten pay bırakır
       timezone: Europe/Istanbul
     - cron: "17 21 * * 0"       # Uzun video: Pazartesi 00:17 Istanbul / Pazar 16:17 New York (kış)
   workflow_dispatch:
