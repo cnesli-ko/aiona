@@ -114,7 +114,7 @@
     "video": "s04-tokyo-1923.mp4",
     "cover": "s04-tokyo-1923-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2026-12-30T22:00:00+00:00"
   },
   {
     "id": "oe1-paris-1890",
@@ -135,7 +135,7 @@
     "video": "oe1-paris-1890.mp4",
     "cover": "oe1-paris-1890-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2026-12-31T22:00:00+00:00"
   },
   {
     "id": "oe2-munich-1890",
@@ -157,7 +157,7 @@
     "video": "oe2-munich-1890.mp4",
     "cover": "oe2-munich-1890-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-01T22:00:00+00:00"
   },
   {
     "id": "oe3-vienna-1890",
@@ -179,7 +179,7 @@
     "video": "oe3-vienna-1890.mp4",
     "cover": "oe3-vienna-1890-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-02T22:00:00+00:00"
   },
   {
     "id": "oe4-budapest-1890",
@@ -200,7 +200,7 @@
     "video": "oe4-budapest-1890.mp4",
     "cover": "oe4-budapest-1890-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-03T22:00:00+00:00"
   },
   {
     "id": "oe5-belgrade-1890",
@@ -221,7 +221,7 @@
     "video": "oe5-belgrade-1890.mp4",
     "cover": "oe5-belgrade-1890-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-04T22:00:00+00:00"
   },
   {
     "id": "oe6-istanbul-1890",
@@ -241,7 +241,7 @@
     "video": "oe6-istanbul-1890.mp4",
     "cover": "oe6-istanbul-1890-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-05T22:00:00+00:00"
   },
   {
     "id": "s07-villena-1963",
@@ -264,7 +264,7 @@
     "video": "s07-villena-1963.mp4",
     "cover": "s07-villena-1963-kapak.jpg",
     "approved": false,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-06T22:00:00+00:00"
   },
   {
     "id": "s08-mona-lisa-1911",
@@ -287,7 +287,7 @@
     "video": "s08-mona-lisa-1911.mp4",
     "cover": "s08-mona-lisa-1911-kapak.jpg",
     "approved": false,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-07T22:00:00+00:00"
   },
   {
     "id": "s05-istanbul-1545",
@@ -307,7 +307,7 @@
     "video": "s05-istanbul-1545.mp4",
     "cover": "s05-istanbul-1545-kapak.jpg",
     "approved": false,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-08T22:00:00+00:00"
   },
   {
     "id": "s06-newyork-1883",
@@ -327,7 +327,7 @@
     "video": "s06-newyork-1883.mp4",
     "cover": "s06-newyork-1883-kapak.jpg",
     "approved": false,
-    "en_erken": "2026-12-30T12:00:00+00:00"
+    "en_erken": "2027-01-09T22:00:00+00:00"
   },
   {
     "id": "l01-venice",
