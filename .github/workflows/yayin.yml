@@ -1,8 +1,8 @@
 name: AIONA yayın sırası
 on:
   schedule:
-    - cron: "17 18 * * *"       # Short: her gün New York saatiyle 18:17 (Istanbul: ertesi gün kışın 02:17, yazın 01:17)
-      timezone: America/New_York
+    - cron: "17 22 * * *"       # Short: her gün İstanbul saatiyle 22:17 (New York: kışın 14:17, yazın 15:17)
+      timezone: Europe/Istanbul
     - cron: "17 21 * * 0"       # Uzun video: Pazartesi 00:17 Istanbul / Pazar 16:17 New York (kış)
   workflow_dispatch:
     inputs:

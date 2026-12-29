@@ -1,6 +1,6 @@
 # Video üretimi
 
-Yeni bölüm için değişiklik isteği açılınca GitHub videoyu kendisi yapar. Kontrollerden geçerse isteği de kendisi birleştirir. Kontrollerden geçen video kendiliğinden yayın sırasına girer ve `yayin.yml` sıradaki saatte yayınlar (Short her gün New York saatiyle 18:17, uzun video Pazartesi İstanbul saatiyle 00:17), ayrıca onay istenmez. Geçemeyen video sıraya girmez, isteği açık kalır. Her yeni video yayından önce sırada en az 12 saat bekler (`en_erken`), sahip isterse durdurur. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
+Yeni bölüm için değişiklik isteği açılınca GitHub videoyu kendisi yapar. Kontrollerden geçerse isteği de kendisi birleştirir. Kontrollerden geçen video kendiliğinden yayın sırasına girer ve `yayin.yml` sıradaki saatte yayınlar (Short her gün İstanbul saatiyle 22:17, uzun video Pazartesi İstanbul saatiyle 00:17), ayrıca onay istenmez. Geçemeyen video sıraya girmez, isteği açık kalır. Her yeni video yayından önce sırada en az 12 saat bekler (`en_erken`), sahip isterse durdurur. Ücretli servis ve yapay zekâ anahtarı kullanılmaz.
 
 Sıraya giren her video için sahibe "Yayın sırasında" başlıklı bir sayfa (konu) açılır: video, tahmini yayın saati ve kontrol raporu oradadır. Sahip `dur` yazarsa video yayınlanmaz, `devam` yazarsa yeniden sıraya girer. Yalnızca sahibin kendi yazdığı yorum geçerlidir.
 
