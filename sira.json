@@ -90,7 +90,8 @@
     ],
     "video": "s03-sydney-1973.mp4",
     "cover": "s03-sydney-1973-kapak.jpg",
-    "approved": true
+    "approved": true,
+    "status": "uploading"
   },
   {
     "id": "s04-tokyo-1923",
