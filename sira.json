@@ -145,6 +145,30 @@
     "approved": false
   },
   {
+    "id": "d3-paris-cinema",
+    "kind": "short",
+    "title": "How a Tunnel Under Paris Becomes a Secret Cinema #paris #history",
+    "description": "aciklamalar/d3-paris-cinema.txt",
+    "tags": [
+      "paris catacombs",
+      "secret cinema",
+      "paris underground",
+      "paris history",
+      "les ux",
+      "trocadero",
+      "hidden places",
+      "true story",
+      "city history",
+      "3d animation"
+    ],
+    "video": "d3-paris-cinema.mp4",
+    "cover": "d3-paris-cinema-kapak.jpg",
+    "altyazi": {
+      "tr": "d3-paris-cinema-tr.srt"
+    },
+    "approved": false
+  },
+  {
     "id": "s04-tokyo-1923",
     "kind": "short",
     "title": "The Tokyo Hotel That Stayed Standing in 1923 #tokyo #history",
