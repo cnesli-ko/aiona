@@ -71,6 +71,18 @@ def privacy_of(yt, vid):
         return None
 
 
+def altyazi_yukle(yt, vid, item):
+    """altyazi: {"tr": "ad.srt"} yazılmışsa ekler. Video zaten yayında olduğu için hata işi durdurmaz."""
+    from googleapiclient.http import MediaFileUpload
+    for dil, ad in (item.get("altyazi") or {}).items():
+        try:
+            media = MediaFileUpload(str(DATA / ad), mimetype="application/octet-stream")
+            yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": dil, "name": ""}}, media_body=media).execute()
+            print("  altyazı eklendi:", dil)
+        except Exception as e:
+            print(f"  altyazı eklenemedi ({dil}), Studio'dan elle eklenebilir:", e)
+
+
 def show_channel(yt):
     """Anahtarın hangi kanala ait olduğunu yazar. longUploadsStatus 'allowed' ise kanal telefonla doğrulanmıştır."""
     try:
@@ -125,6 +137,7 @@ def main():
     save(items)
     print(f"Yüklendi: https://youtu.be/{vid} (görünürlük: {privacy or 'bilinmiyor'})")
     commit(f"yayin: {item['id']} yayınlandı")
+    altyazi_yukle(yt, vid, item)
     if privacy not in (None, "public"):
         raise SystemExit(f"Video yüklendi ama herkese açık değil ({privacy}). YouTube Studio'dan kontrol et.")
 
