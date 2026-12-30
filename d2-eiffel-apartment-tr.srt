@@ -1,0 +1,55 @@
+1
+00:00:00,050 --> 00:00:03,155
+Eyfel Kulesi'nin en tepesinde bir daire var.
+
+2
+00:00:03,255 --> 00:00:06,736
+Gustave Eiffel onu kendi kulesinin içine, kendisi için yaptırdı.
+
+3
+00:00:06,756 --> 00:00:10,622
+Anlatılana göre insanlar tek bir gece için bile para teklif etti, o hep hayır dedi.
+
+4
+00:00:10,772 --> 00:00:13,794
+İçinde bir kanepe, bir piyano, bir mutfak ve bir banyo vardı.
+
+5
+00:00:13,844 --> 00:00:15,287
+Ama yatak odası yoktu.
+
+6
+00:00:15,487 --> 00:00:16,846
+Peki bu daire ne içindi?
+
+7
+00:00:16,896 --> 00:00:19,997
+Kulenin yalnızca yirmi yıl ayakta kalma izni vardı.
+
+8
+00:00:20,097 --> 00:00:22,524
+Onu kurtarmak için işe yaradığını kanıtlaması gerekiyordu.
+
+9
+00:00:22,544 --> 00:00:26,341
+Bu yüzden tepeyi hava ölçüm aletleriyle doldurdu ve bilim insanlarını davet etti.
+
+10
+00:00:26,591 --> 00:00:27,893
+Sonra radyo geldi.
+
+11
+00:00:27,993 --> 00:00:34,060
+Kule kusursuz bir anten çıktı ve 1908'de sinyali 6.000 kilometreye ulaştı.
+
+12
+00:00:34,210 --> 00:00:38,457
+1910'da Eiffel kuleyi kaybetmek yerine yetmiş yıl daha kazandı.
+
+13
+00:00:38,657 --> 00:00:43,555
+Thomas Edison da konuklarından biriydi ve ona ses kaydedebilen bir makine getirmişti.
+
+14
+00:00:43,755 --> 00:00:47,200
+Bugün camdan içeri bakıp ikisinin balmumu heykellerini görebilirsin.

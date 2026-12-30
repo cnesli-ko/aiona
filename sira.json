@@ -121,6 +121,30 @@
     "approved": false
   },
   {
+    "id": "d2-eiffel-apartment",
+    "kind": "short",
+    "title": "Why Gustave Eiffel Hid an Apartment at the Top of His Tower #paris #history",
+    "description": "aciklamalar/d2-eiffel-apartment.txt",
+    "tags": [
+      "eiffel tower",
+      "gustave eiffel",
+      "secret apartment",
+      "paris history",
+      "eiffel tower apartment",
+      "thomas edison",
+      "hidden places",
+      "architecture story",
+      "city history",
+      "3d animation"
+    ],
+    "video": "d2-eiffel-apartment.mp4",
+    "cover": "d2-eiffel-apartment-kapak.jpg",
+    "altyazi": {
+      "tr": "d2-eiffel-apartment-tr.srt"
+    },
+    "approved": false
+  },
+  {
     "id": "s04-tokyo-1923",
     "kind": "short",
     "title": "The Tokyo Hotel That Stayed Standing in 1923 #tokyo #history",
