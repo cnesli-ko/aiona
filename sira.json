@@ -118,7 +118,8 @@
     "altyazi": {
       "tr": "d1-hess-triangle-tr.srt"
     },
-    "approved": true
+    "approved": true,
+    "status": "uploading"
   },
   {
     "id": "d2-eiffel-apartment",
