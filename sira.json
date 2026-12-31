@@ -406,6 +406,31 @@
     "en_erken": "2027-01-09T22:00:00+00:00"
   },
   {
+    "id": "l02-evolution-homes",
+    "kind": "long",
+    "title": "The Evolution of Homes: 7000 BC to Today #history #architecture",
+    "description": "aciklamalar/l02-evolution-homes.txt",
+    "tags": [
+      "evolution of homes",
+      "history of houses",
+      "architecture history",
+      "catalhoyuk",
+      "roman insula",
+      "viking longhouse",
+      "medieval hall house",
+      "history of the home",
+      "daily life in history",
+      "3d animation"
+    ],
+    "video": "l02-evolution-homes.mp4",
+    "cover": "l02-evolution-homes-kapak.jpg",
+    "altyazi": {
+      "en": "l02-evolution-homes-en.srt",
+      "tr": "l02-evolution-homes-tr.srt"
+    },
+    "approved": false
+  },
+  {
     "id": "l01-venice",
     "kind": "long",
     "title": "Venice at Night | 432 Hz Sleep Music & Canal Sounds #sleepmusic #venice",
