@@ -224,6 +224,30 @@
     "approved": false
   },
   {
+    "id": "d6-derinkuyu",
+    "kind": "short",
+    "title": "He Broke a Wall at Home and Found a City 🕳️ #turkey #history",
+    "description": "aciklamalar/d6-derinkuyu.txt",
+    "tags": [
+      "derinkuyu",
+      "underground city",
+      "cappadocia",
+      "turkey",
+      "hidden city",
+      "ancient city",
+      "secret tunnel",
+      "history",
+      "architecture",
+      "3d animation"
+    ],
+    "video": "d6-derinkuyu.mp4",
+    "cover": "d6-derinkuyu-kapak.jpg",
+    "altyazi": {
+      "tr": "d6-derinkuyu-tr.srt"
+    },
+    "approved": false
+  },
+  {
     "id": "s04-tokyo-1923",
     "kind": "short",
     "title": "The Tokyo Hotel That Stayed Standing in 1923 #tokyo #history",
