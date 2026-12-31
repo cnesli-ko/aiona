@@ -173,6 +173,30 @@
     "approved": false
   },
   {
+    "id": "d4-seattle-edith",
+    "kind": "short",
+    "title": "She Refused to Sell, So They Built Around Her 🏠 #seattle #history",
+    "description": "aciklamalar/d4-seattle-edith.txt",
+    "tags": [
+      "edith macefield",
+      "seattle",
+      "ballard",
+      "house that refused to sell",
+      "nail house",
+      "up house",
+      "seattle history",
+      "true story",
+      "architecture",
+      "3d animation"
+    ],
+    "video": "d4-seattle-edith.mp4",
+    "cover": "d4-seattle-edith-kapak.jpg",
+    "altyazi": {
+      "tr": "d4-seattle-edith-tr.srt"
+    },
+    "approved": false
+  },
+  {
     "id": "s04-tokyo-1923",
     "kind": "short",
     "title": "The Tokyo Hotel That Stayed Standing in 1923 #tokyo #history",
