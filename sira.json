@@ -147,7 +147,9 @@
       "tr": "d2-eiffel-apartment-tr.srt"
     },
     "approved": true,
-    "status": "uploading"
+    "status": "published",
+    "video_id": "fheBIh_k19s",
+    "published_at": "2026-12-31T15:17:50+00:00"
   },
   {
     "id": "d3-paris-cinema",
