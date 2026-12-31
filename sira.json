@@ -265,7 +265,8 @@
     "video": "s04-tokyo-1923.mp4",
     "cover": "s04-tokyo-1923-kapak.jpg",
     "approved": true,
-    "en_erken": "2026-12-30T22:00:00+00:00"
+    "en_erken": "2026-12-30T22:00:00+00:00",
+    "status": "uploading"
   },
   {
     "id": "oe1-paris-1890",
