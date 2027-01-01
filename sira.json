@@ -173,7 +173,8 @@
     "altyazi": {
       "tr": "d3-paris-cinema-tr.srt"
     },
-    "approved": true
+    "approved": true,
+    "status": "uploading"
   },
   {
     "id": "d4-seattle-edith",
