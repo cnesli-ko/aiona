@@ -271,7 +271,10 @@
     "cover": "oe1-paris-1890-kapak.jpg",
     "approved": true,
     "en_erken": "2026-12-31T22:00:00+00:00",
-    "status": "uploading"
+    "status": "published",
+    "video_id": "s7Khzs4Jmxs",
+    "published_at": "2027-01-01T18:51:19+00:00",
+    "privacy": "public"
   },
   {
     "id": "oe2-munich-1890",
