@@ -202,7 +202,10 @@
       "tr": "d4-seattle-edith-tr.srt"
     },
     "approved": true,
-    "status": "uploading"
+    "status": "published",
+    "video_id": "dpJnNe60njI",
+    "published_at": "2027-01-02T16:46:32+00:00",
+    "privacy": "public"
   },
   {
     "id": "d5-providence-mall",
