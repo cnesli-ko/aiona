@@ -201,7 +201,8 @@
     "altyazi": {
       "tr": "d4-seattle-edith-tr.srt"
     },
-    "approved": true
+    "approved": true,
+    "status": "uploading"
   },
   {
     "id": "d5-providence-mall",
