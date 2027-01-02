@@ -491,7 +491,8 @@
       "en": "l02-evolution-homes-en.srt",
       "tr": "l02-evolution-homes-tr.srt"
     },
-    "approved": true
+    "approved": true,
+    "status": "uploading"
   },
   {
     "id": "l01-venice",
