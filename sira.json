@@ -492,7 +492,10 @@
       "tr": "l02-evolution-homes-tr.srt"
     },
     "approved": true,
-    "status": "uploading"
+    "status": "published",
+    "video_id": "GObj7OIpRUc",
+    "published_at": "2027-01-02T15:03:18+00:00",
+    "privacy": "public"
   },
   {
     "id": "l01-venice",
